@@ -1,9 +1,16 @@
 List of Bunnymod XT's console commands and variables.
 
+### General
+
+- `bxt_timer_start` - Starts the timer.
+- `bxt_timer_stop` - Stops the timer.
+- `bxt_timer_reset` - Stops and resets the timer.
+- `bxt_timer_autostop` - If set to **1**, the timer will stop automatically on game end events as specified by the speedrunning rules (like Nihilanth's death for Half-Life).
+
 ### Movement
 - `bxt_bhopcap` - Controls the bunnyhop speed cap. **1** means it's enabled, **0** means it's disabled. You cannot add a bhop cap if it wasn't already in a mod.
 - `bxt_bhopcap_prediction` - Should be usually set to the same as `bxt_bhopcap`. Same as above, but clientside. This especially matters when you're playing on servers - set accordingly to the presence of the bhop cap on the server in order to eliminate lag.
-- `bxt_autojump` - if **1**, you jump automatically when holding your jump key.
+- `bxt_autojump` - If **1**, you jump automatically when holding your jump key.
 - `bxt_autojump_prediction` - Should be usually set to the same as `bxt_autojump`. Controls the autojump clientside prediction.
 
 ### Visuals
