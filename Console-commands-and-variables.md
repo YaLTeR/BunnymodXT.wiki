@@ -11,8 +11,10 @@ List of Bunnymod XT's console commands and variables.
 Invokes `record filename` as soon as possible. For example, you can use it like this: `map c1a0;bxt_record demo`. If you were to use the normal `record` here it wouldn't work because the map wouldn't have been loaded by the time the command is executed.
 - `bxt_ch_set_health <health>` - A cheat command to set your health. Requires `sv_cheats 1`.
 - `bxt_ch_set_armor <armor>` - A cheat command to set your armor. Requires `sv_cheats 1`.
+- `w <number>` - Equivalent of `wait;wait;...;wait` (*number* times).
 - `bxt_interprocess_enable` - Switch this to **1** only when using [TASView](https://github.com/YaLTeR/TASView).
 - `_bxt_bunnysplit_time_update_frequency` - At most, how many times per second to send time updates to [BunnySplit](https://github.com/YaLTeR/LiveSplit.BunnySplit). Doesn't affect autosplits (they are always accurate).
+- `_bxt_interprocess_reset` - Resets the IPC. Use if TASView or BunnySplit integration breaks for some reason (should never happen).
 
 ### Movement
 - `bxt_bhopcap` - Controls the bunnyhop speed cap. **1** means it's enabled, **0** means it's disabled. You cannot add a bhop cap if it wasn't already in a mod.
@@ -95,3 +97,12 @@ All `*_anchor` settings accept two floating point numbers enclosed in double quo
 All custom HUD elements are *anchored* to a point on the screen and *offset* from that point. The anchor tells you which part of the screen should a particular element be anchored to. For example, the speedometer by default has an anchor of **"0.5 1"**. This means the element should be anchored to horizontally halfway across the screen, and vertically at the bottom of the screen.
 
 The offset settings are used to offset the associated element from the anchor point. Using the speedometer example again, if the offset specified is **"10 -5"**, then the element will move to the right 10 pixels and up 5 pixels, relative to its anchor point. If the offset setting is empty, then the default offset will be used instead, which may not be **"0 0"**.
+
+## TAS
+
+- `bxt_tas_loadscript <filename>` - Loads the specified .hltas script and starts executing it.
+- `_bxt_reset_frametime_remainder` - Resets the frametime remainder. Put this in your TAS starting binds to get rid of frametime overflow inconsistencies.
+- `bxt_taslog` - Toggles TAS logging.
+- `bxt_taslog_filename <filename>` - Sets the output file for `bxt_taslog`.
+- `_bxt_map` - Same as `map`, but doesn't get called on `stuffcmds` if specified in the launch arguments. Useful for running TASes from the launch arguments.
+- `_bxt_load` - Same as `load`, but see `_bxt_map`.
