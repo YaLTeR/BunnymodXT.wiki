@@ -1,1 +1,1 @@
-Welcome to the BunnymodXT wiki!
+Welcome to the BunnymodXT wiki! Check out the pages on the right -->
