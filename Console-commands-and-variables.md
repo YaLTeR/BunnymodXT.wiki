@@ -9,12 +9,16 @@ List of Bunnymod XT's console commands and variables.
 - `bxt_autopause` - If set to **1**, pauses the game automatically on load. This is useful for segmented speedruns and TASes.
 - `bxt_record <filename>`  
 Invokes `record filename` as soon as possible. For example, you can use it like this: `map c1a0;bxt_record demo`. If you were to use the normal `record` here it wouldn't work because the map wouldn't have been loaded by the time the command is executed.
+- `bxt_ch_set_health <health>` - A cheat command to set your health. Requires `sv_cheats 1`.
+- `bxt_ch_set_armor <armor>` - A cheat command to set your armor. Requires `sv_cheats 1`.
 - `bxt_interprocess_enable` - Switch this to **1** only when using [TASView](https://github.com/YaLTeR/TASView).
 - `_bxt_bunnysplit_time_update_frequency` - At most, how many times per second to send time updates to [BunnySplit](https://github.com/YaLTeR/LiveSplit.BunnySplit). Doesn't affect autosplits (they are always accurate).
 
 ### Movement
 - `bxt_bhopcap` - Controls the bunnyhop speed cap. **1** means it's enabled, **0** means it's disabled. You cannot add a bhop cap if it wasn't already in a mod.
 - `bxt_bhopcap_prediction` - Should be usually set to the same as `bxt_bhopcap`. Same as above, but clientside. This especially matters when you're playing on servers - set accordingly to the presence of the bhop cap on the server in order to eliminate lag.
+- `+bxt_tas_autojump` - Use this instead of `+jump` for automatic jumping. This is guaranteed to be legitimate, in contrary to `bxt_autojump`, and is therefore the preferred way.
+- `+bxt_tas_ducktap` - When held, ducks automatically when you're on ground.
 - `bxt_autojump` - If **1**, you jump automatically when holding your jump key.
 - `bxt_autojump_prediction` - Should be usually set to the same as `bxt_autojump`. Controls the autojump clientside prediction.
 
