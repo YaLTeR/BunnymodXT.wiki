@@ -17,7 +17,7 @@ Prevents the game from rendering anything to the screen. This can be considered 
 Removes all screen fades. The usefulness of this CVar is obvious: fades are annoying because you cannot see what is happening.
 
 - `bxt_show_hidden_entities`  
-Visualizes non-trigger entities that are invisible during normal gameplay but nevertheless exist. This CVar accepts `0`, `1`, `2`, or `3` as its sole parameter. The default is `0`. In general, the higher this the value, the more hidden entities will be made visible. These hidden entities may or may not be solid.
+Visualizes non-trigger entities that are invisible during normal gameplay but nevertheless exist. This CVar accepts **0**, **1**, **2**, or **3** as its sole parameter. The default is **0**. In general, the higher this the value, the more hidden entities will be made visible. These hidden entities may or may not be solid.
 
 - `bxt_show_triggers`  
 Visualizes trigger entities. Different trigger types are displayed in different colors. Most triggers pulsate, while inactive triggers do not and will be displayed in dimmer colors. Examples of triggers that could be inactive are push and hurt triggers.
