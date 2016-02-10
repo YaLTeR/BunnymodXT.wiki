@@ -17,3 +17,7 @@ The second way requires making a shortcut or a bat file once, and then you can u
 6. Go into its *Properties*.
 7. Place the cursor in the end of the *Target* field, press space and Ctrl-V (paste), click OK.
 8. You can now use this shortcut to start the game with BunnymodXT!
+
+Additional flags you can pass to **Injector.exe**:
+
+- **-processname <name>** makes the injector inject into a process with the given name. Example: `-processname hlds.exe`.
