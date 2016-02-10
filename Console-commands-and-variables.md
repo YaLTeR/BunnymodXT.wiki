@@ -35,3 +35,47 @@ Specifies the color in which sprite-based custom HUD elements are drawn. The par
 
 - `bxt_hud_precision`  
 Specifies how many digits to be printed after the decimal mark. The default is **6**. Note that this is not the same as the number of [significant figures](https://en.wikipedia.org/wiki/Significant_figures). While it may make the user feel good, printing more than the default number of digits is most often an exercise in futility even when planning.
+
+### Custom elements
+
+The following settings universally accept either **0** or **1** to control if the associated HUD element should be drawn. By default, they are positioned in sensible locations on the screen deemed by the developers. The positions can be offset from the default as described further down.
+
+- `bxt_hud_distance`  
+Displays the horizontal, vertical, and the 3D distances from your eyes to the point on the surface under the crosshair. This may be used for quick-and-dirty range finding without resorting to map viewers. For instance, knowing the distance from one point to the other can be important in deciding how much health should be devoted to [damage boosting](http://wiki.sourceruns.org/wiki/Damage_Boosting) for that particular line segment. In practice, precise measurements are very rarely needed.
+
+- `bxt_hud_entity_hp`  
+Displays the health of the entity under the crosshair. Most entities have a health of zero, especially if they are not damageable. The health information can alternatively be obtained by running [`impulse 103`](http://wiki.sourceruns.org/wiki/Impulse) in the console only on entities with AI. Such entities include the scientists and barney guards. Nevertheless, it is much more convenient to have this information displayed on screen. This HUD element has obvious use for planning.
+
+- `bxt_hud_jumpspeed`  
+Displays the speed recorded immediately after the previous jump. Objectively, this is far from being a useful measurement, but many find it psychologically beneficial to enable this HUD element.
+
+- `bxt_hud_origin`  
+Displays your position in the current map relative to the global origin. While this information can also be obtained by running the `status` command in the console, it is more convenient to have it displayed on the HUD. In practice, TASers find the z position most useful. The line "Origin:" will be in red if the displayed position is imprecise. This can happen when viewing demos, for example.
+
+- bxt_hud_selfgauss`  
+Displays the maximum possible damage your gauss can fire in secondary mode in order to trigger a [selfgauss](http://wiki.sourceruns.org/wiki/Selfgauss) on the point under the crosshair. In other words, if the weapon fires a secondary beam with a damage higher than the displayed value, then no selfgauss will occur. In addition, displays which part of your body will the gauss beam hit. By knowing the damage, you can trivially calculate the required charge time using an equation. The body part information is mostly used to check if the beam is going to headshot yourself. This is important because headshots by default deal three times more damage and thus giving you three times more vertical speed after selfgaussing.
+
+- `bxt_hud_speedometer`  
+Displays a sprite-based HUD element indicating your horizontal speed. This is useful for human speedrunners because of its large text.
+
+- `bxt_hud_timer`  
+Displays a sprite-based timer which can be controlled with `bxt_timer_...` commands.
+
+- `bxt_hud_velocity`  
+Displays the precise horizontal, vertical, and 3D velocities. Just like the position HUD element, the line "Velocity:" will be in red if the displayed velocities are imprecise.
+
+- `bxt_hud_viewangles`  
+Displays your yaw and pitch angles in degrees relative to the global axes. This is mostly useful for TASing. The roll angle is not displayed as its effects are usually cosmetic.
+
+- `bxt_hud_visible_landmarks`  
+Displays a list of landmarks that can "see" you at your current position. Namely, you are contained in the PVS from the point of view of each landmark on the list. These landmarks are responsible for moving entities across levels. This HUD element is thus very useful for determining if you will lose your weapons after doing a [changelevel delay](http://wiki.sourceruns.org/wiki/Triggerdelay) and allowing the game to transition at your current position. Suppose some landmark *A* is associated with a transition into the next map. If *A* is displayed on the list, then you will not lose your weapons if the game transitions while you are at your current position. On the other hand, if its name is not on the list, then you will lose all your weapons.
+
+### Element positioning
+
+For each custom element setting, there are two associated settings used for controlling its position. Their names are the main CVAR name appended with `_anchor` and `_offset` respectively. For example, to control the position of the speedometer, you need to adjust the values of `bxt_hud_speedometer_anchor` and/or `bxt_hud_speedometer_offset`.
+
+All `*_anchor` settings accept two floating point numbers enclosed in double quotes. The floating point numbers are usually between **0** and **1**. On the other hand, all `*_offset` settings accept either an empty parameter or two integers, both of which are enclosed in double quotes.
+
+All custom HUD elements are *anchored* to a point on the screen and *offset* from that point. The anchor tells you which part of the screen should a particular element be anchored to. For example, the speedometer by default has an anchor of **"0.5 1"**. This means the element should be anchored to horizontally halfway across the screen, and vertically at the bottom of the screen.
+
+The offset settings are used to offset the associated element from the anchor point. Using the speedometer example again, if the offset specified is **"10 -5"**, then the element will move to the right 10 pixels and up 5 pixels, relative to its anchor point. If the offset setting is empty, then the default offset will be used instead, which may not be **"0 0"**.
