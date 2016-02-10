@@ -6,6 +6,9 @@ List of Bunnymod XT's console commands and variables.
 - `bxt_timer_stop` - Stops the timer.
 - `bxt_timer_reset` - Stops and resets the timer.
 - `bxt_timer_autostop` - If set to **1**, the timer will stop automatically on game end events as specified by the speedrunning rules (like Nihilanth's death for Half-Life).
+- `bxt_autopause` - If set to **1**, pauses the game automatically on load. This is useful for segmented speedruns and TASes.
+- `bxt_record <filename>`  
+Invokes `record filename` as soon as possible. For example, you can use it like this: `map c1a0;bxt_record demo`. If you were to use the normal `record` here it wouldn't work because the map wouldn't have been loaded by the time the command is executed.
 
 ### Movement
 - `bxt_bhopcap` - Controls the bunnyhop speed cap. **1** means it's enabled, **0** means it's disabled. You cannot add a bhop cap if it wasn't already in a mod.
