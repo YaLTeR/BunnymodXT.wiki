@@ -21,3 +21,17 @@ Visualizes non-trigger entities that are invisible during normal gameplay but ne
 
 - `bxt_show_triggers`  
 Visualizes trigger entities. Different trigger types are displayed in different colors. Most triggers pulsate, while inactive triggers do not and will be displayed in dimmer colors. Examples of triggers that could be inactive are push and hurt triggers.
+
+## HUD
+
+### General
+The following settings control how certain custom elements are displayed.
+
+- `bxt_hud`  
+Controls whether the custom HUD elements should be drawn. The default is **1**.
+
+- `bxt_hud_color`  
+Specifies the color in which sprite-based custom HUD elements are drawn. The parameter may be of the format **"R G B"**, including the double quotes, where **R**, **G** and **B** are numbers between **0** and **255**. **R** is the red component, **G** is the green component, and **B** is the blue component. For instance, **"0 255 128"**. Alternatively, give an empty parameter or the text **auto** to specify the default yellowish color.
+
+- `bxt_hud_precision`  
+Specifies how many digits to be printed after the decimal mark. The default is **6**. Note that this is not the same as the number of [significant figures](https://en.wikipedia.org/wiki/Significant_figures). While it may make the user feel good, printing more than the default number of digits is most often an exercise in futility even when planning.
