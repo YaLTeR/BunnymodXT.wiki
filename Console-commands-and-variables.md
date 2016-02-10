@@ -8,16 +8,21 @@ List of Bunnymod XT's console commands and variables.
 
 ### Visuals
 - `_bxt_min_frametime`
+
 Limits how high the frame rate at which the game can render. This CVar accepts a *frametime* parameter, which is the inverse of frame rate. For example, if the supplied parameter is **0.01**, then the game will not render faster than 100fps. If `host_framerate` is nonzero, then this does not affect the frame rate at which game physics are run: it merely affects the *rendering* frame rate. This is useful for TASing, because if `host_framerate` is large, the game will appear to speed up. This makes it hard to observe what is happening. By specifying an appropriate limit to how low the frametime can be (i.e. how high the frame rate can be), the game will render at a comfortable speed. This CVar is ignored if `_bxt_norefresh` is enabled.
 
 - `_bxt_norefresh`
+
 Prevents the game from rendering anything to the screen. This can be considered a stronger version of `r_norefresh`. While the latter prevents the screen from *refreshing*, it still allows the engine to draw on the screen. With `_bxt_norefresh 1` even the drawing is disabled, resulting in even higher rendering frame rates when it is enabled. This is useful for speeding up sections when TASing to cut down on iteration times.
 
 - `bxt_fade_remove`
+
 Removes all screen fades. The usefulness of this CVar is obvious: fades are annoying because you cannot see what is happening.
 
 - `bxt_show_hidden_entities`
+
 Visualizes non-trigger entities that are invisible during normal gameplay but nevertheless exist. This CVar accepts `0`, `1`, `2`, or `3` as its sole parameter. The default is `0`. In general, the higher this the value, the more hidden entities will be made visible. These hidden entities may or may not be solid.
 
 - `bxt_show_triggers`
+
 Visualizes trigger entities. Different trigger types are displayed in different colors. Most triggers pulsate, while inactive triggers do not and will be displayed in dimmer colors. Examples of triggers that could be inactive are push and hurt triggers.
