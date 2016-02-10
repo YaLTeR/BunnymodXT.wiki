@@ -70,7 +70,7 @@ Displays the speed recorded immediately after the previous jump. Objectively, th
 - `bxt_hud_origin`  
 Displays your position in the current map relative to the global origin. While this information can also be obtained by running the `status` command in the console, it is more convenient to have it displayed on the HUD. In practice, TASers find the z position most useful. The line "Origin:" will be in red if the displayed position is imprecise. This can happen when viewing demos, for example.
 
-- bxt_hud_selfgauss`  
+- `bxt_hud_selfgauss`  
 Displays the maximum possible damage your gauss can fire in secondary mode in order to trigger a [selfgauss](http://wiki.sourceruns.org/wiki/Selfgauss) on the point under the crosshair. In other words, if the weapon fires a secondary beam with a damage higher than the displayed value, then no selfgauss will occur. In addition, displays which part of your body will the gauss beam hit. By knowing the damage, you can trivially calculate the required charge time using an equation. The body part information is mostly used to check if the beam is going to headshot yourself. This is important because headshots by default deal three times more damage and thus giving you three times more vertical speed after selfgaussing.
 
 - `bxt_hud_speedometer`  
