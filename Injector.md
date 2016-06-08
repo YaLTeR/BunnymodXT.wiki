@@ -1,6 +1,6 @@
 The [BunnymodXT Injector](https://github.com/YaLTeR/BunnymodXT-Injector) is a simple tool that is used for launching Bunnymod XT on Windows.
 
-There are two main ways you can use it. Both ways assume you have the [x86 redistributables](https://www.microsoft.com/en-us/download/details.aspx?id=49984) installed and that you have **BunnymodXT.dll** in the same folder as the **Injector.exe**.
+There are two main ways you can use it. Both ways assume you have **BunnymodXT.dll** in the same folder as the **Injector.exe**.
 
 The first way is easy and doesn't require any additional setup, but it has several drawbacks. Most importantly, you cannot store your BXT settings in `userconfig.cfg` because it is executed at the game startup which happens before you inject BXT. Here's how to do it:
 
