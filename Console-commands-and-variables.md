@@ -1,7 +1,6 @@
 List of Bunnymod XT's console commands and variables.
 
 ### General
-
 - `bxt_timer_start` - Starts the timer (`bxt_hud_timer`).
 - `bxt_timer_stop` - Stops the timer.
 - `bxt_timer_reset` - Stops and resets the timer.
@@ -10,12 +9,22 @@ If set to **1**, the timer will stop automatically on game end events as specifi
 - `bxt_autopause` - If set to **1**, pauses the game automatically on load. This is useful for segmented speedruns and TASes.
 - `bxt_record <filename>`  
 Invokes `record filename` as soon as possible. For example, you can use it like this: `map c1a0;bxt_record demo`. If you were to use the normal `record` here it wouldn't work because the map wouldn't have been loaded by the time the command is executed.
-- `bxt_ch_set_health <health>` - A cheat command to set your health. Requires `sv_cheats 1`.
-- `bxt_ch_set_armor <armor>` - A cheat command to set your armor. Requires `sv_cheats 1`.
+- `bxt_autorecord <filename>`
+Same as above, but records `filename_1`. Then if you load a save automatically records `filename_2`, and so on.
 - `w <number>` - Equivalent of `wait;wait;...;wait` (*number* times).
 - `bxt_interprocess_enable` - Switch this to **1** only when using [TASView](https://github.com/YaLTeR/TASView).
 - `_bxt_bunnysplit_time_update_frequency` - At most, how many times per second to send time updates to [BunnySplit](https://github.com/YaLTeR/LiveSplit.BunnySplit). Doesn't affect autosplits (they are always accurate).
 - `_bxt_interprocess_reset` - Resets the IPC. Use if TASView or BunnySplit integration breaks for some reason (should never happen).
+
+### Cheat commands
+These commands require `sv_cheats 1`.
+- `bxt_ch_set_health <health>` - A cheat command to set your health.
+- `bxt_ch_set_armor <armor>` - A cheat command to set your armor.
+- `bxt_ch_set_pos <x> <y> <z>` - A cheat command to set your position.
+- `bxt_ch_set_pos_offset <dx> <dy> <dz>` - A cheat command to offset your position. Adds `dx`, `dy` and `dz` to your current coordinates.
+- `bxt_ch_set_vel <x> <y> <z>` - A cheat command to set your velocity.
+- `bxt_ch_set_vel_angles <magnitude>` - Sets your speed to `magnitude` into where you're currently looking.
+- `bxt_ch_set_vel_angles <pitch> <yaw> <magnitude>` - Sets your speed to `magnitude` into the direction determined by the given angles.
 
 ### Movement
 - `bxt_bhopcap` - Controls the bunnyhop speed cap. **1** means it's enabled, **0** means it's disabled. You cannot add a bhop cap if it wasn't already in a mod.
@@ -40,6 +49,21 @@ Visualizes non-trigger entities that are invisible during normal gameplay but ne
 
 - `bxt_show_triggers`  
 Visualizes trigger entities. Different trigger types are displayed in different colors. Most triggers pulsate, while inactive triggers do not and will be displayed in dimmer colors. Examples of triggers that could be inactive are push and hurt triggers.
+
+- `bxt_show_nodes`
+Visualizes AI nodes that NPCs use for their pathfinding.
+
+- `bxt_hud_useables`
+Displays all useable entities around the player, highlights the current target entity. The radius of the search is controlled by `bxt_hud_useables_radius`.
+
+- `bxt_cam_fixed <x> <y> <z> <pitch> <yaw> <roll>`
+Fixes the view at the given coordinates and viewangles.
+
+- `bxt_cam_offset <x> <y> <z> <pitch> <yaw> <roll>`
+Offsets the view by the given coordinates and viewangles.
+
+- `bxt_cam_clear`
+Clears the above view override settings.
 
 ## HUD
 
