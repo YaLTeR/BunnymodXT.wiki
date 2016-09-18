@@ -37,7 +37,7 @@ Resets the IPC. Use if TASView or BunnySplit integration breaks for some reason 
 
 == Cheat commands
 
-These commands require `sv_cheats 1`. These commands are meant to be used for planning purposes only. Using these commands in any real speedrun will result in an instant lost of all respect from everyone.
+These commands require `sv_cheats 1`. They are meant to be used for planning purposes only. Using these commands in any real speedrun will result in an instant loss of all respect from everyone.
 
 bxt_ch_set_armor <armor>::
 Sets your armor to the specified value. This is useful when trying to clear the armor completely without damaging oneself manually.
@@ -58,7 +58,7 @@ bxt_ch_set_vel_angles <magnitude>::
 Sets your speed (i.e. the magnitude of velocity) to `magnitude`, and sets the direction of your velocity to where you're currently looking at. If `bxt_hud_velocity` is enabled, the XYZ speed should have the same value as `magnitude`.
 
 bxt_ch_set_vel_angles <pitch> <yaw> <magnitude>::
-Similar to the one argument version of `bxt_ch_set_vel_angles`, except the direction of your velocity will be pointing towards the specified angles, independent of your current viewing angles is.
+Similar to the one argument version of `bxt_ch_set_vel_angles`, except the direction of your velocity will be pointing towards the specified angles, independent of your current viewing angles.
 
 == Movement
 
@@ -92,10 +92,10 @@ bxt_cam_clear::
 Reset the client-side view camera to normal when altered by `bxt_cam_fixed` or `bxt_cam_offset`.
 
 bxt_cam_fixed <x> <y> <z> <pitch> <yaw> <roll>::
-Fixes the client-side view camera to the specified coordinates and points the camera to the specific viewangles. Once this is done, any player movements or viewangles changes will not affect the camera. This is done purely client-side, so it doesn't affect the game physics. This is useful in TASing when one wishes to observe a scene that is located a long distance away or is obstructed. For instance, toggling a button may causes a door somewhere to open. To observe the door opening in action, one uses `bxt_cam_fixed` to point to the door when the button is pressed.
+Fixes the client-side view camera to the specified coordinates and points the camera to the specific viewangles. Once this is done, any player movements or viewangles changes will not affect the camera. This is done purely client-side, so it doesn't affect the game physics. This is useful in TASing when one wishes to observe a scene that is located a long distance away or is obstructed. For instance, toggling a button may cause a door somewhere to open. To observe the door opening in action, one uses `bxt_cam_fixed` to point the view at the door when the button is pressed.
 
 bxt_cam_offset <x> <y> <z> <pitch> <yaw> <roll>::
-Similar to `bxt_cam_fixed`, except the client-side view camera is offset from the current player position and viewangles and not fixed. For instance, `bxt_cam_offset 0 0 0 0 180 0` causes the camera to always look backwards no matter where the player is located and where the player's real viewangles is pointing at. This is useful for observing what is happening behind one's back when TASing.
+Similar to `bxt_cam_fixed`, except the client-side view camera is offset from the current player position and viewangles and not fixed. For instance, `bxt_cam_offset 0 0 0 0 180 0` causes the camera to always look backwards no matter where the player is located. This is useful for observing what is happening behind one's back when TASing.
 
 bxt_fade_remove::
 Removes all screen fades. The usefulness of this CVar is obvious: fades are annoying because you cannot see what is happening.
