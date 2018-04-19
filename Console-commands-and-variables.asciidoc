@@ -156,7 +156,7 @@ bxt_hud_speedometer::
 Displays a sprite-based HUD element indicating your horizontal speed. This is useful for human speedrunners because of its large text.
 
 bxt_hud_health::
-Displays the absolute health without Overflowing and can display HP bigger than 255.
+Displays the absolute health without overflowing and can display HP bigger than 255.
 
 bxt_hud_timer::
 Displays a sprite-based timer which can be controlled with `bxt_timer_*` commands.
