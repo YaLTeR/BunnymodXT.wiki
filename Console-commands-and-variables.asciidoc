@@ -116,7 +116,7 @@ bxt_show_triggers::
 Visualizes trigger entities without them getting saved in demos. Different trigger types are displayed in different colors. Most triggers pulsate, while inactive triggers do not and will be displayed in dimmer colors. Examples of triggers that could be inactive are push and hurt triggers. If this does not work, try `bxt_show_triggers_legacy`.
 
 bxt_show_triggers_legacy::
-Similar to `bxt_show_triggers`, except using an older method of display trigger. Triggers displayed using this method *will get saved in demos*, and removing them from demos is non-trivial. In addition, triggers do not look truly translucent when obscuring other triggers. That is, you cannot see triggers through an obstructing trigger in front. Despite these drawbacks, this method should work on a larger array of Half-Life versions.
+Similar to `bxt_show_triggers`, except using an older method of displaying triggers. Triggers displayed using this method *will get saved in demos*, and removing them from demos is non-trivial. In addition, triggers do not look truly translucent when obscuring other triggers. That is, you cannot see triggers through an obstructing trigger in front. Despite these drawbacks, this method should work on a larger array of Half-Life versions.
 
 == HUD
 
