@@ -80,6 +80,9 @@ Use this instead of `+jump` for automatic jumping. This is guaranteed to be legi
 +bxt_tas_ducktap::
 When held, ducks automatically when you're on ground.
 
++bxt_tas_jumpbug::
+When held, performs jumpbugs automatically. Note that you still need to get the correct positional alignment for a jumpbug to be possible. You can test this command with `host_framerate 0.001` which guarantees that a jumpbug is possible under otherwise default settings.
+
 bxt_autojump::
 If *1*, you jump automatically when holding your jump key.
 
@@ -117,6 +120,20 @@ Visualizes trigger entities without them getting saved in demos. Different trigg
 
 bxt_show_triggers_legacy::
 Similar to `bxt_show_triggers`, except using an older method of displaying triggers. Triggers displayed using this method *will get saved in demos*, and removing them from demos is non-trivial. In addition, triggers do not look truly translucent when obscuring other triggers. That is, you cannot see triggers through an obstructing trigger in front. Despite these drawbacks, this method should work on a larger array of Half-Life versions.
+
+bxt_collision_depth_map::
+Uses collision ray tracing to display the collision depth map. Warning: VERY slow and somewhat skewed.
+
+bxt_collision_depth_map_max_depth::
+Maximal depth to visualize on the depth map. Anything beyond this will have the same color. Adjusting this value is useful for having more detail close by vs. having a bigger picture across a wide range of depths.
+
+bxt_collision_depth_map_hull::
+The collision hull to visualize:
+- *0*: the standing hull (collision for the standing player);
+- *1*: the ducked hull (collision for the ducked player);
+- *2*: the point hull (this is what bullets and other projectiles use).
+
+The point hull looks the most like the regular map, and the other two hulls have every wall extruded outwards resulting in all holes becoming smaller. Ideally, tracing a point against the standing or the ducked hull gives the same result as tracing a cuboid with the size of a standing or ducked player against the point hull, which is why everything is extruded in the standing and the ducked hulls.
 
 == HUD
 
@@ -205,3 +222,6 @@ Same as `map`, but doesn't get called on `stuffcmds` if specified in the launch 
 
 _bxt_load::
 Same as `load`, but see `_bxt_map`.
+
+bxt_tas_exportscript::
+Converts a .hltas to an "exported" version without any autofuncs: strafing, autojump, etc. are replaced with raw button presses.
