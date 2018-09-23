@@ -139,6 +139,9 @@ Uses collision ray tracing to display the collision depth map. Warning: VERY slo
 bxt_collision_depth_map_max_depth::
 Maximal depth to visualize on the depth map. Anything beyond this will have the same color. Adjusting this value is useful for having more detail close by vs. having a bigger picture across a wide range of depths.
 
+bxt_collision_depth_map_colors::
+If turned on, visualizes differently angled planes in different colors rather than showing the depth.
+
 bxt_collision_depth_map_hull::
 The collision hull to visualize:
 - *0*: the standing hull (collision for the standing player);
