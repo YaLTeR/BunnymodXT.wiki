@@ -193,6 +193,17 @@ Displays a sprite-based HUD element indicating your horizontal speed. This is us
 bxt_hud_health::
 Displays the absolute health without overflowing and can display HP bigger than 255.
 
+bxt_hud_nihilanth::
+Displays information about Nihilanth's current AI state. _Health_ shows the Nihilanth's health. The lower the health, the higher the animation speed, which in turn causes _Level_ to increment faster.
++
+_Level_ increments after each Nihilanth animation sequence (e.g. attack, turn left, prayer) until it reaches 10, at which point Nihilanth's head will open.
++
+_Irritation_ can be 0, 1, 2, or 3; if 0, Nihilanth does not attack; if 1, _Level_ will increment from time to time; if 2, Nihilanth's head is open; if 3, Nihilanth is dead.
++
+_Recharger_ indicates whether Nihilanth has found a health recharger crystal, allowing him to use it. 
++
+_Spheres_ shows how many active spheres Nihilanth is currently holding. It goes from 0 to 20. Note that this number may not correspond to the number visual sprites floating around Nihilanth's head. _Spheres_ is helpful in an optimised run, because if the player saveloads when there are 10 or fewer spheres remaining, the rest of the spheres will be nullified, instantly causing Nihilanth to lose all health spheres. This in turn reduce the amount of damage needed to inflict upon Nihilanth to minimise its health, for reasons explained above.
+
 bxt_hud_timer::
 Displays a sprite-based timer which can be controlled with `bxt_timer_*` commands.
 
