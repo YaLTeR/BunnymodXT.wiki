@@ -66,6 +66,15 @@ Sets your speed (i.e. the magnitude of velocity) to `magnitude`, and sets the di
 bxt_ch_set_vel_angles <pitch> <yaw> <magnitude>::
 Similar to the one argument version of `bxt_ch_set_vel_angles`, except the direction of your velocity will be pointing towards the specified angles, independent of your current viewing angles.
 
+bxt_novis::
+Force the game to render the entire map, disregarding the PVS, allowing you to see more entities beyond the obstacles under *bxt_wallhack*. With this enabled, the frame rate will likely be affected. The game may also crash due to too many entities being rendered. 
+
+bxt_wallhack::
+Good ol’ wallhack, allowing you to see entities and brushes through walls. This is useful for TASing or planning routes, when you want to observe what is happening behind some obstacles. By default, you cannot see very far behind obstacles due to the game only rendering planes within the PVS. To see the _entire map_, enable *bxt_novis*. You may also turn on *bxt_wallhack_additive* which may help making some entities more highlighted.
+
+bxt_wallhack_additive::
+Enable to make scenes render in additive mode under *bxt_wallhack*. This may allow easier viewing of some entities or brushes.
+
 == Movement
 
 bxt_bhopcap::
