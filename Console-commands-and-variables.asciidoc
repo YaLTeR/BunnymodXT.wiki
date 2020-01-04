@@ -133,6 +133,9 @@ Visualizes trigger entities without them getting saved in demos. Different trigg
 bxt_show_triggers_legacy::
 Similar to `bxt_show_triggers`, except using an older method of displaying triggers. Triggers displayed using this method *will get saved in demos*, and removing them from demos is non-trivial. In addition, triggers do not look truly translucent when obscuring other triggers. That is, you cannot see triggers through an obstructing trigger in front. Despite these drawbacks, this method should work on a larger array of Half-Life versions.
 
+bxt_freecam <0|1>::
+Enables the freecam mode. Like noclip, but only the camera moves, not the actual player. Most useful while the game is paused.
+
 bxt_collision_depth_map::
 Uses collision ray tracing to display the collision depth map. Warning: VERY slow and somewhat skewed.
 
@@ -234,14 +237,24 @@ The offset settings are used to offset the associated element from the anchor po
 bxt_tas_loadscript <filename>::
 Loads the specified .hltas script and starts executing it.
 
-_bxt_reset_frametime_remainder::
-Resets the frametime remainder. Put this in your TAS starting binds to get rid of frametime overflow inconsistencies.
+bxt_tas_new <filename> <starting command> <FPS>::
+Creates a new TAS script ready to use with the TAS editor.
++
+`filename` is the filename of the script that will be created. The .hltas extension will be added automatically.
++
+`starting command` is the command to launch the map or load the save which the TAS will start from, for example `"map c1a0"` or `"load tas-start"`.
++
+`FPS` is the initial FPS for the TAS, for example 100 or 250 or 1000.
++
+Example: `bxt_tas_new full-game "map c1a0" 100`
 
-bxt_taslog::
-Toggles TAS logging.
+bxt_tas_norefresh_until_last_frames::
+Set this CVar to a number of frames, and BXT will enable `_bxt_norefresh` automatically while running TAS scripts and disable it this number of frames before the end of the script. Very useful for running the scripts quickly while working on them.
 
-bxt_taslog_filename <filename>::
-Sets the output file for `bxt_taslog`.
+bxt_tas_split <filename>::
+Splits the currently running .hltas script by performing a saveload and putting the remaining frames into the output .hltas script.
++
+The resulting script can be joined back into the original script without desyncs.
 
 _bxt_map::
 Same as `map`, but doesn't get called on `stuffcmds` if specified in the launch arguments. Useful for running TASes from the launch arguments.
@@ -251,3 +264,60 @@ Same as `load`, but see `_bxt_map`.
 
 bxt_tas_exportscript::
 Converts a .hltas to an "exported" version without any autofuncs: strafing, autojump, etc. are replaced with raw button presses.
+
+_bxt_reset_frametime_remainder::
+Resets the frametime remainder. On BXT versions before Jan 4 2020, put this in your TAS starting binds to get rid of frametime overflow inconsistencies. BXT versions starting from Jan 4 2020 do it automatically.
+
+bxt_taslog::
+Toggles TAS logging.
+
+bxt_taslog_filename <filename>::
+Sets the output file for `bxt_taslog`.
+
+=== TAS Editor
+
+bxt_tas_editor <0|1|2>::
+Controls the TAS editor. 0: disable, 1: append mode, 2: edit mode.
+
+bxt_tas_editor_save::
+Saves the currently edited input into the script.
+
+bxt_tas_editor_set_run_point_and_save::
+Makes the script execute up to the selected point and resume editing from it.
+
+bxt_tas_editor_toggle <what>::
+Toggles a function on the currently selected point. You can toggle:
+- s03 - speed increasing strafing,
+- s13 - quick turn strafing,
+- s22 - slow down strafing,
+- lgagst - makes autojump and ducktap trigger at optimal speed,
+- autojump,
+- ducktap,
+- jumpbug,
+- dbc - duck before collision,
+- dbg - duck before ground,
+- dwj - duck when jump (useful for the long-jump module),
+- forward - +forward,
+- left - +moveleft,
+- right - +moveright,
+- back - +back,
+- up - +moveup,
+- down - +movedown,
+- jump - +jump,
+- duck - +duck,
+- use - +use,
+- attack1 - +attack1,
+- attack2 - +attack2,
+- reload - +reload.
+
+bxt_tas_editor_insert_point::
+Inserts an extra point at the mouse cursor position.
+
+bxt_tas_editor_delete_point::
+Deletes the currently selected point in edit mode.
+
+bxt_tas_editor_delete_last_point::
+Deletes the last point in the edited input.
+
+bxt_tas_editor_append_frames::
+A CVar that sets the number of frames for the frame bulk added in the append mode.
