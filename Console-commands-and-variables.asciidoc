@@ -137,7 +137,7 @@ bxt_freecam <0|1>::
 Enables the freecam mode. Like noclip, but only the camera moves, not the actual player. Most useful while the game is paused.
 
 bxt_collision_depth_map::
-Uses collision ray tracing to display the collision depth map. Warning: VERY slow and somewhat skewed.
+Uses collision ray tracing to display the collision depth map.
 
 bxt_collision_depth_map_max_depth::
 Maximal depth to visualize on the depth map. Anything beyond this will have the same color. Adjusting this value is useful for having more detail close by vs. having a bigger picture across a wide range of depths.
@@ -152,6 +152,12 @@ The collision hull to visualize:
 - *2*: the point hull (this is what bullets and other projectiles use).
 
 The point hull looks the most like the regular map, and the other two hulls have every wall extruded outwards resulting in all holes becoming smaller. Ideally, tracing a point against the standing or the ducked hull gives the same result as tracing a cuboid with the size of a standing or ducked player against the point hull, which is why everything is extruded in the standing and the ducked hulls.
+
+bxt_collision_depth_map_pixel_scale <scale>::
+Renders the collision depth map at a lower resolution by drawing one pixel per `scale` actual pixels.
+
+bxt_collision_depth_map_remove_distance_limit <0|1>::
+Removes the tracing distance limit, making far-away entities show up.
 
 == HUD
 
@@ -207,6 +213,9 @@ _Recharger_ indicates whether Nihilanth has found a health recharger crystal, al
 +
 _Spheres_ shows how many active spheres Nihilanth is currently holding. It goes from 0 to 20. Note that this number may not correspond to the number visual sprites floating around Nihilanth's head. _Spheres_ is helpful in an optimised run, because if the player saveloads when there are 10 or fewer spheres remaining, the rest of the spheres will be nullified, instantly causing Nihilanth to lose all health spheres. This in turn reduce the amount of damage needed to inflict upon Nihilanth to minimise its health, for reasons explained above.
 
+bxt_hud_tas_editor_status::
+Displays information about the currently selected point in TAS editor edit mode.
+
 bxt_hud_timer::
 Displays a sprite-based timer which can be controlled with `bxt_timer_*` commands.
 
@@ -251,6 +260,9 @@ Example: `bxt_tas_new full-game "map c1a0" 100`
 bxt_tas_norefresh_until_last_frames::
 Set this CVar to a number of frames, and BXT will enable `_bxt_norefresh` automatically while running TAS scripts and disable it this number of frames before the end of the script. Very useful for running the scripts quickly while working on them.
 
+bxt_tas_playback_speed <speed>::
+Controls the TAS playback speed. It's set to `1` by default, which means that the TASes will play back in real-time (or slower). Set to `0.5` for example to make the TASes play back 2 times slower. Set to `0` to play back as fast as possible.
+
 bxt_tas_split <filename>::
 Splits the currently running .hltas script by performing a saveload and putting the remaining frames into the output .hltas script.
 +
@@ -268,11 +280,14 @@ Converts a .hltas to an "exported" version without any autofuncs: strafing, auto
 _bxt_reset_frametime_remainder::
 Resets the frametime remainder. On BXT versions before Jan 4 2020, put this in your TAS starting binds to get rid of frametime overflow inconsistencies. BXT versions starting from Jan 4 2020 do it automatically.
 
-bxt_taslog::
-Toggles TAS logging.
+bxt_taslog <0|1>::
+Enables or disables TAS logging.
 
 bxt_taslog_filename <filename>::
 Sets the output file for `bxt_taslog`.
+
+bxt_tas_write_log <0|1>::
+Automatically writes `bxt_taslog` of the TAS.
 
 === TAS Editor
 
@@ -319,5 +334,20 @@ Deletes the currently selected point in edit mode.
 bxt_tas_editor_delete_last_point::
 Deletes the last point in the edited input.
 
-bxt_tas_editor_append_frames::
-A CVar that sets the number of frames for the frame bulk added in the append mode.
+bxt_tas_editor_set_yaw <yaw>::
+Sets the yaw angle of the selected point.
+
+bxt_tas_editor_unset_yaw::
+Unsets the yaw angle of the selected point.
+
+bxt_tas_editor_set_pitch <pitch>::
+Sets the pitch angle of the selected point.
+
+bxt_tas_editor_unset_pitch::
+Unsets the pitch angle of the selected point.
+
+bxt_tas_editor_set_repeats <repeats>::
+Sets the frame count of the selected point.
+
+bxt_tas_editor_simulate_for_ms <ms>::
+Time, in milliseconds, to spend simulating the player movement each frame.
