@@ -1,9 +1,17 @@
+:toc: macro
+:!toc-title:
+
 List of Bunnymod XT's console commands and variables.
+
+toc::[]
 
 == General
 
 bxt_autopause::
 If set to *1*, pauses the game automatically on load. This is useful for segmented speedruns and TASes.
+
+w <number>::
+Equivalent of `wait;wait;\...;wait` with `number` of waits. For instance, `w 3` is equivalent to `wait;wait;wait`. Note that a space between `w` and its argument is mandatory, because `w` is used like a normal command. If no argument is supplied, then only a single `wait` will be issued. This command eliminates the need to build and initialize a massive wait table.
 
 bxt_interprocess_enable::
 Switch this to *1* only when using https://github.com/YaLTeR/TASView[TASView].
@@ -11,21 +19,15 @@ Switch this to *1* only when using https://github.com/YaLTeR/TASView[TASView].
 _bxt_interprocess_reset::
 Resets the IPC. Use if TASView or BunnySplit integration breaks for some reason (should never happen).
 
-w <number>::
-Equivalent of `wait;wait;\...;wait` with `number` of waits. For instance, `w 3` is equivalent to `wait;wait;wait`. Note that a space between `w` and its argument is mandatory, because `w` is used like a normal command. If no argument is supplied, then only a single `wait` will be issued. This command eliminates the need to build and initialize a massive wait table.
-
 == Run management
 
 === Timing
 
-_bxt_bunnysplit_time_update_frequency::
-At most, how many times per second to send time updates to https://github.com/YaLTeR/LiveSplit.BunnySplit[BunnySplit]. Doesn't affect autosplits (they are always accurate).
-
 bxt_timer_autostop::
-If set to *1*, the in-game timer started by `bxt_timer_start` will stop automatically on game end events as specified by the speedrunning rules (like Nihilanth's death for Half-Life). Not all games and mods are supported.
+If set to *1*, the in-game timer started by <<bxt_timer_start>> will stop automatically on game end events as specified by the speedrunning rules (like Nihilanth's death for Half-Life). Not all games and mods are supported.
 
-bxt_timer_start::
-Starts the in-game timer. `bxt_hud_timer` must be enabled for the time display to appear on the screen.
+[[bxt_timer_start,bxt_timer_start]]bxt_timer_start::
+Starts the in-game timer. <<bxt_hud_timer>> must be enabled for the time display to appear on the screen.
 
 bxt_timer_stop::
 Stops the in-game timer.
@@ -33,13 +35,16 @@ Stops the in-game timer.
 bxt_timer_reset::
 Stops and resets the in-game timer.
 
+_bxt_bunnysplit_time_update_frequency::
+At most, how many times per second to send time updates to https://github.com/YaLTeR/LiveSplit.BunnySplit[BunnySplit]. Doesn't affect autosplits (they are always accurate).
+
 === Recording
 
-bxt_record <filename>::
+[[bxt_record,bxt_record]]bxt_record <filename>::
 Invokes `record filename` as soon as possible. For example, you can use it like this: `map c1a0;bxt_record demo`. If you were to use the normal `record` here it wouldn't work because the map wouldn't have been loaded by the time the command is executed.
 
 bxt_autorecord <filename>::
-Similar to `bxt_record`, but records `filename_1`, `filename_2`, `filename_3`, and so on, each time a save is loaded. For instance, `map c1a0;bxt_autorecord demo` will cause `demo_1` to begin recording as soon as possible. If you then load up a save, `demo_1` will stop and `demo_2` will begin. 
+Similar to <<bxt_record>>, but records `filename_1`, `filename_2`, `filename_3`, and so on, each time a save is loaded. For instance, `map c1a0;bxt_autorecord demo` will cause `demo_1` to begin recording as soon as possible. If you then load up a save, `demo_1` will stop and `demo_2` will begin. 
 
 == Cheat commands
 
@@ -60,34 +65,34 @@ Offsets your position by the specified amount. This is equivalent to adding `dx`
 bxt_ch_set_vel <vx> <vy> <vz>::
 Sets your velocity components to the specified values. This is useful for simulating damage boosting without doing the actual boost manually and worrying about the health.
 
-bxt_ch_set_vel_angles <magnitude>::
-Sets your speed (i.e. the magnitude of velocity) to `magnitude`, and sets the direction of your velocity to where you're currently looking at. If `bxt_hud_velocity` is enabled, the XYZ speed should have the same value as `magnitude`.
+[[bxt_ch_set_vel_angles,bxt_ch_set_vel_angles]]bxt_ch_set_vel_angles <magnitude>::
+Sets your speed (i.e. the magnitude of velocity) to `magnitude`, and sets the direction of your velocity to where you're currently looking at. If <<bxt_hud_velocity>> is enabled, the XYZ speed should have the same value as `magnitude`.
 
 bxt_ch_set_vel_angles <pitch> <yaw> <magnitude>::
-Similar to the one argument version of `bxt_ch_set_vel_angles`, except the direction of your velocity will be pointing towards the specified angles, independent of your current viewing angles.
+Similar to the one argument version of <<bxt_ch_set_vel_angles>>, except the direction of your velocity will be pointing towards the specified angles, independent of your current viewing angles.
 
-bxt_novis::
-Force the game to render the entire map, disregarding the PVS, allowing you to see more entities beyond the obstacles under `bxt_wallhack`. With this enabled, the frame rate will likely be affected. The game may also crash due to too many entities being rendered. 
+[[bxt_novis,bxt_novis]]bxt_novis::
+Force the game to render the entire map, disregarding the PVS, allowing you to see more entities beyond the obstacles under <<bxt_wallhack>>. With this enabled, the frame rate will likely be affected. The game may also crash due to too many entities being rendered. 
 
-bxt_wallhack::
-Good ol’ wallhack, allowing you to see entities and brushes through walls. This is useful for TASing or planning routes, when you want to observe what is happening behind some obstacles. By default, you cannot see very far behind obstacles due to the game only rendering planes within the PVS. To see the _entire map_, enable `bxt_novis`. You may also turn on `bxt_wallhack_additive` which may help making some entities more highlighted.
+[[bxt_wallhack,bxt_wallhack]]bxt_wallhack::
+Good ol’ wallhack, allowing you to see entities and brushes through walls. This is useful for TASing or planning routes, when you want to observe what is happening behind some obstacles. By default, you cannot see very far behind obstacles due to the game only rendering planes within the PVS. To see the _entire map_, enable <<bxt_novis>>. You may also turn on <<bxt_wallhack_additive>> which may help making some entities more highlighted.
 
-bxt_wallhack_additive::
-Enable to make scenes render in additive mode under `bxt_wallhack`. This may allow easier viewing of some entities or brushes.
+[[bxt_wallhack_additive,bxt_wallhack_additive]]bxt_wallhack_additive::
+Enable to make scenes render in additive mode under <<bxt_wallhack>>. This may allow easier viewing of some entities or brushes.
 
 bxt_wallhack_alpha <alpha>::
 Adjust the alpha transparency level of planes when wallhack is enabled. The `alpha` level should be between 0 and 1.
 
 == Movement
 
-bxt_bhopcap::
+[[bxt_bhopcap,bxt_bhopcap]]bxt_bhopcap::
 Controls the bunnyhop speed cap. *1* means it's enabled, *0* means it's disabled. You cannot add a bhop cap if it wasn't already in a mod.
 
 bxt_bhopcap_prediction::
-Should be usually set to the same as `bxt_bhopcap`. Same as above, but clientside. This especially matters when you're playing on servers - set accordingly to the presence of the bhop cap on the server in order to eliminate lag.
+Should be usually set to the same as <<bxt_bhopcap>>. Same as above, but clientside. This especially matters when you're playing on servers - set accordingly to the presence of the bhop cap on the server in order to eliminate lag.
 
 +bxt_tas_autojump::
-Use this instead of `+jump` for automatic jumping. This is guaranteed to be legitimate, in contrary to `bxt_autojump`, and is therefore the preferred way.
+Use this instead of `+jump` for automatic jumping. This is guaranteed to be legitimate, in contrary to <<bxt_autojump>>, and is therefore the preferred way.
 
 +bxt_tas_ducktap::
 When held, ducks automatically when you're on ground.
@@ -95,43 +100,25 @@ When held, ducks automatically when you're on ground.
 +bxt_tas_jumpbug::
 When held, performs jumpbugs automatically. Note that you still need to get the correct positional alignment for a jumpbug to be possible. You can test this command with `host_framerate 0.001` which guarantees that a jumpbug is possible under otherwise default settings.
 
-bxt_autojump::
+[[bxt_autojump,bxt_autojump]]bxt_autojump::
 If *1*, you jump automatically when holding your jump key.
 
 bxt_autojump_prediction::
-Should be usually set to the same as `bxt_autojump`. Controls the autojump clientside prediction.
+Should be usually set to the same as <<bxt_autojump>>. Controls the autojump clientside prediction.
 
 == Visuals
 
-_bxt_min_frametime::
-Limits how high the frame rate at which the game can render. This CVar accepts a _frametime_ parameter, which is the inverse of frame rate. For example, if the supplied parameter is *0.01*, then the game will not render faster than 100 FPS. If `host_framerate` is nonzero, then this does not affect the frame rate at which game physics are run: it merely affects the _rendering_ frame rate. This is useful for TASing, because if `host_framerate` is large, the game will appear to speed up. This makes it hard to observe what is happening. By specifying an appropriate limit to how low the frametime can be (i.e. how high the frame rate can be), the game will render at a comfortable speed. This CVar is ignored if `_bxt_norefresh` is enabled.
-
-_bxt_norefresh::
-Prevents the game from rendering anything to the screen. This can be considered a stronger version of `r_norefresh`. While the latter prevents the screen from _refreshing_, it still allows the engine to _draw_ on the screen. With `_bxt_norefresh 1` even the drawing is disabled, resulting in even higher rendering frame rates when it is enabled. This is useful for speeding up sections when TASing to cut down on iteration times.
-
-bxt_cam_clear::
-Reset the client-side view camera to normal when altered by `bxt_cam_fixed` or `bxt_cam_offset`.
-
-bxt_cam_fixed <x> <y> <z> <pitch> <yaw> <roll>::
-Fixes the client-side view camera to the specified coordinates and points the camera to the specific viewangles. Once this is done, any player movements or viewangles changes will not affect the camera. This is done purely client-side, so it doesn't affect the game physics. This is useful in TASing when one wishes to observe a scene that is located a long distance away or is obstructed. For instance, toggling a button may cause a door somewhere to open. To observe the door opening in action, one uses `bxt_cam_fixed` to point the view at the door when the button is pressed.
-
-bxt_cam_offset <x> <y> <z> <pitch> <yaw> <roll>::
-Similar to `bxt_cam_fixed`, except the client-side view camera is offset from the current player position and viewangles and not fixed. For instance, `bxt_cam_offset 0 0 0 0 180 0` causes the camera to always look backwards no matter where the player is located. This is useful for observing what is happening behind one's back when TASing.
-
 bxt_fade_remove::
 Removes all screen fades. The usefulness of this CVar is obvious: fades are annoying because you cannot see what is happening.
+
+[[bxt_show_triggers,bxt_show_triggers]]bxt_show_triggers::
+Visualizes trigger entities without them getting saved in demos. Different trigger types are displayed in different colors. Most triggers pulsate, while inactive triggers do not and will be displayed in dimmer colors. Examples of triggers that could be inactive are push and hurt triggers. If this does not work, try <<bxt_show_triggers_legacy>>.
 
 bxt_show_hidden_entities::
 Visualizes non-trigger entities that are invisible during normal gameplay but nevertheless exist. This CVar accepts *0*, *1*, *2*, or *3* as its sole parameter. The default is *0*. In general, the higher this the value, the more hidden entities will be made visible. These hidden entities may or may not be solid.
 
 bxt_show_nodes::
 Visualizes AI nodes that are placed in the map by the map designer. These nodes are critical in directing NPC movements. For instance, the path a scientist takes to run away when being attacked by the player is controlled by the AI nodes. Typically, the game would attempt to select a series of nodes so that the NPC takes the hopefully shortest path to some destination. An NPC typically goes from node to node until it reaches the destination.
-
-bxt_show_triggers::
-Visualizes trigger entities without them getting saved in demos. Different trigger types are displayed in different colors. Most triggers pulsate, while inactive triggers do not and will be displayed in dimmer colors. Examples of triggers that could be inactive are push and hurt triggers. If this does not work, try `bxt_show_triggers_legacy`.
-
-bxt_show_triggers_legacy::
-Similar to `bxt_show_triggers`, except using an older method of displaying triggers. Triggers displayed using this method *will get saved in demos*, and removing them from demos is non-trivial. In addition, triggers do not look truly translucent when obscuring other triggers. That is, you cannot see triggers through an obstructing trigger in front. Despite these drawbacks, this method should work on a larger array of Half-Life versions.
 
 bxt_freecam <0|1>::
 Enables the freecam mode. Like noclip, but only the camera moves, not the actual player. Most useful while the game is paused.
@@ -151,6 +138,7 @@ The collision hull to visualize:
 - *1*: the ducked hull (collision for the ducked player);
 - *2*: the point hull (this is what bullets and other projectiles use).
 
++
 The point hull looks the most like the regular map, and the other two hulls have every wall extruded outwards resulting in all holes becoming smaller. Ideally, tracing a point against the standing or the ducked hull gives the same result as tracing a cuboid with the size of a standing or ducked player against the point hull, which is why everything is extruded in the standing and the ducked hulls.
 
 bxt_collision_depth_map_pixel_scale <scale>::
@@ -158,6 +146,30 @@ Renders the collision depth map at a lower resolution by drawing one pixel per `
 
 bxt_collision_depth_map_remove_distance_limit <0|1>::
 Removes the tracing distance limit, making far-away entities show up.
+
+[[bxt_cam_fixed,bxt_cam_fixed]]bxt_cam_fixed <x> <y> <z> <pitch> <yaw> <roll>::
+Fixes the client-side view camera to the specified coordinates and points the camera to the specific viewangles. Once this is done, any player movements or viewangles changes will not affect the camera. This is done purely client-side, so it doesn't affect the game physics. This is useful in TASing when one wishes to observe a scene that is located a long distance away or is obstructed. For instance, toggling a button may cause a door somewhere to open. To observe the door opening in action, one uses <<bxt_cam_fixed>> to point the view at the door when the button is pressed.
+
+[[bxt_cam_offset,bxt_cam_offset]]bxt_cam_offset <x> <y> <z> <pitch> <yaw> <roll>::
+Similar to <<bxt_cam_fixed>>, except the client-side view camera is offset from the current player position and viewangles and not fixed. For instance, `bxt_cam_offset 0 0 0 0 180 0` causes the camera to always look backwards no matter where the player is located. This is useful for observing what is happening behind one's back when TASing.
+
+bxt_cam_clear::
+Reset the client-side view camera to normal when altered by <<bxt_cam_fixed>> or <<bxt_cam_offset>>.
+
+[[bxt_show_triggers_legacy,bxt_show_triggers_legacy]]bxt_show_triggers_legacy::
+Similar to <<bxt_show_triggers>>, except using an older method of displaying triggers. Triggers displayed using this method *will get saved in demos*, and removing them from demos is non-trivial. In addition, triggers do not look truly translucent when obscuring other triggers. That is, you cannot see triggers through an obstructing trigger in front. Despite these drawbacks, this method should work on a larger array of Half-Life versions.
+
+_bxt_min_frametime::
+Limits how high the frame rate at which the game can render. This CVar accepts a _frametime_ parameter, which is the inverse of frame rate. For example, if the supplied parameter is *0.01*, then the game will not render faster than 100 FPS.
++
+If `host_framerate` is nonzero, then this does not affect the frame rate at which game physics are run: it merely affects the _rendering_ frame rate. This is useful for TASing, because if `host_framerate` is large, the game will appear to speed up. This makes it hard to observe what is happening. By specifying an appropriate limit to how low the frametime can be (i.e. how high the frame rate can be), the game will render at a comfortable speed. This CVar is ignored if <<_bxt_norefresh>> is enabled.
++
+An automatic and easier-to-use version of this for TASing is <<bxt_tas_playback_speed>>.
+
+[[_bxt_norefresh,_bxt_norefresh]]_bxt_norefresh::
+Prevents the game from rendering anything to the screen. This can be considered a stronger version of `r_norefresh`. While the latter prevents the screen from _refreshing_, it still allows the engine to _draw_ on the screen. With `_bxt_norefresh 1` even the drawing is disabled, resulting in even higher rendering frame rates when it is enabled. This is useful for speeding up sections when TASing to cut down on iteration times.
++
+An automatic version of this is <<bxt_tas_norefresh_until_last_frames>>.
 
 == HUD
 
@@ -174,8 +186,8 @@ Specifies the color in which sprite-based custom HUD elements are drawn. The par
 bxt_hud_precision::
 Specifies how many digits to be printed after the decimal mark. The default is *6*. Note that this is not the same as the number of https://en.wikipedia.org/wiki/Significant_figures[significant figures]. While it may make the user feel good, printing more than the default number of digits is most often an exercise in futility even when planning.
 
-bxt_hud_useables_radius::
-The search radius for `bxt_hud_useables`. The default is *64*, which is the default search radius the game uses to determine if an entity is close enough to be used. Only entities within this radius will be marked when `bxt_hud_useables`Yeah  is enabled.
+[[bxt_hud_useables_radius,bxt_hud_useables_radius]]bxt_hud_useables_radius::
+The search radius for <<bxt_hud_useables>>. The default is *64*, which is the default search radius the game uses to determine if an entity is close enough to be used. Only entities within this radius will be marked when <<bxt_hud_useables>> is enabled.
 
 === Custom elements
 
@@ -216,13 +228,13 @@ _Spheres_ shows how many active spheres Nihilanth is currently holding. It goes 
 bxt_hud_tas_editor_status::
 Displays information about the currently selected point in TAS editor edit mode.
 
-bxt_hud_timer::
+[[bxt_hud_timer,bxt_hud_timer]]bxt_hud_timer::
 Displays a sprite-based timer which can be controlled with `bxt_timer_*` commands.
 
-bxt_hud_useables::
-Marks all useable entities on the HUD within a radius from the player. The one entity that will actually get used when the use key is pressed is marked in a different color. This HUD element can help in looking for entities that are useable across walls without manually testing them with the use key. The search radius is controlled by `bxt_hud_useables_radius`.
+[[bxt_hud_useables,bxt_hud_useables]]bxt_hud_useables::
+Marks all useable entities on the HUD within a radius from the player. The one entity that will actually get used when the use key is pressed is marked in a different color. This HUD element can help in looking for entities that are useable across walls without manually testing them with the use key. The search radius is controlled by <<bxt_hud_useables_radius>>.
 
-bxt_hud_velocity::
+[[bxt_hud_velocity,bxt_hud_velocity]]bxt_hud_velocity::
 Displays the precise horizontal, vertical, and 3D velocities. Just like the position HUD element, the line "Velocity:" will be in red if the displayed velocities are imprecise.
 
 bxt_hud_viewangles::
@@ -257,10 +269,10 @@ Creates a new TAS script ready to use with the TAS editor.
 +
 Example: `bxt_tas_new full-game "map c1a0" 100`
 
-bxt_tas_norefresh_until_last_frames::
-Set this CVar to a number of frames, and BXT will enable `_bxt_norefresh` automatically while running TAS scripts and disable it this number of frames before the end of the script. Very useful for running the scripts quickly while working on them.
+[[bxt_tas_norefresh_until_last_frames]]bxt_tas_norefresh_until_last_frames::
+Set this CVar to a number of frames, and BXT will enable <<_bxt_norefresh>> automatically while running TAS scripts and disable it this number of frames before the end of the script. Very useful for running the scripts quickly while working on them.
 
-bxt_tas_playback_speed <speed>::
+[[bxt_tas_playback_speed,bxt_tas_playback_speed]]bxt_tas_playback_speed <speed>::
 Controls the TAS playback speed. It's set to `1` by default, which means that the TASes will play back in real-time (or slower). Set to `0.5` for example to make the TASes play back 2 times slower. Set to `0` to play back as fast as possible.
 
 bxt_tas_split <filename>::
@@ -268,11 +280,11 @@ Splits the currently running .hltas script by performing a saveload and putting 
 +
 The resulting script can be joined back into the original script without desyncs.
 
-_bxt_map::
+[[_bxt_map,_bxt_map]]_bxt_map::
 Same as `map`, but doesn't get called on `stuffcmds` if specified in the launch arguments. Useful for running TASes from the launch arguments.
 
 _bxt_load::
-Same as `load`, but see `_bxt_map`.
+Same as `load`, but see <<_bxt_map>>.
 
 bxt_tas_exportscript::
 Converts a .hltas to an "exported" version without any autofuncs: strafing, autojump, etc. are replaced with raw button presses.
@@ -280,14 +292,16 @@ Converts a .hltas to an "exported" version without any autofuncs: strafing, auto
 _bxt_reset_frametime_remainder::
 Resets the frametime remainder. On BXT versions before Jan 4 2020, put this in your TAS starting binds to get rid of frametime overflow inconsistencies. BXT versions starting from Jan 4 2020 do it automatically.
 
-bxt_taslog <0|1>::
+[[bxt_taslog,bxt_taslog]]bxt_taslog <0|1>::
 Enables or disables TAS logging.
++
+An automatic version of this for TASing is <<bxt_tas_write_log>>.
 
 bxt_taslog_filename <filename>::
-Sets the output file for `bxt_taslog`.
+Sets the output file for <<bxt_taslog>>.
 
-bxt_tas_write_log <0|1>::
-Automatically writes `bxt_taslog` of the TAS.
+[[bxt_tas_write_log,bxt_tas_write_log]]bxt_tas_write_log <0|1>::
+Automatically writes <<bxt_taslog>> of the TAS.
 
 === TAS Editor
 
