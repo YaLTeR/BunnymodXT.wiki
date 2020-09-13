@@ -120,6 +120,9 @@ Visualizes non-trigger entities that are invisible during normal gameplay but ne
 bxt_show_nodes::
 Visualizes AI nodes that are placed in the map by the map designer. These nodes are critical in directing NPC movements. For instance, the path a scientist takes to run away when being attacked by the player is controlled by the AI nodes. Typically, the game would attempt to select a series of nodes so that the NPC takes the hopefully shortest path to some destination. An NPC typically goes from node to node until it reaches the destination.
 
+bxt_show_pickable_bbox <0|1|2>::
+Visualizes the pickup bounding box of collectible items and the "collecting bounding box" of the player. If these two bounding boxes intersect, the item will be picked up. *2* will cause the BXT to draw the faces for the player's bounding box.
+
 bxt_freecam <0|1>::
 Enables the freecam mode. Like noclip, but only the camera moves, not the actual player. Most useful while the game is paused.
 
