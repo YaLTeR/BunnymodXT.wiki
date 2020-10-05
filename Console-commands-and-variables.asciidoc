@@ -308,14 +308,17 @@ Automatically writes <<bxt_taslog>> of the TAS.
 
 === TAS Editor
 
-bxt_tas_editor <0|1|2>::
-Controls the TAS editor. 0: disable, 1: append mode, 2: edit mode.
+bxt_tas_editor <0|1>::
+Controls the TAS editor. 0: disable, 1: enable.
+
++bxt_tas_editor_look_around::
+Lets you move the camera around while in the editor.
 
 bxt_tas_editor_save::
 Saves the currently edited input into the script.
 
 bxt_tas_editor_set_run_point_and_save::
-Makes the script execute up to the selected point and resume editing from it.
+Makes the script execute up to the selected point and resume editing from it. **Doesn't currently work on the very last point.**
 
 bxt_tas_editor_toggle <what>::
 Toggles a function on the currently selected point. You can toggle:
@@ -327,6 +330,7 @@ Toggles a function on the currently selected point. You can toggle:
 - ducktap,
 - jumpbug,
 - dbc - duck before collision,
+- dbcceilings - duck before collision (including ceilings),
 - dbg - duck before ground,
 - dwj - duck when jump (useful for the long-jump module),
 - forward - +forward,
