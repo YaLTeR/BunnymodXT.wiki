@@ -62,8 +62,16 @@ Sets your position to the specified coordinates.
 bxt_ch_set_pos_offset <dx> <dy> <dz>::
 Offsets your position by the specified amount. This is equivalent to adding `dx`, `dy`, and `dz` to the current position.
 
+bxt_ch_get_pos::
+
+Dumps viewangles and player position to the console, similar to `getpos` in HL2 games. If `bxt_hud_origin 2` enabled, replaces with camera position.
+
 bxt_ch_set_vel <vx> <vy> <vz>::
 Sets your velocity components to the specified values. This is useful for simulating damage boosting without doing the actual boost manually and worrying about the health.
+
+bxt_set_angles <pitch> <yaw> <roll>::
+
+Sets your viewangles to the specified values. If "roll" argument not specified, it sets to 0 as default.
 
 [[bxt_ch_set_vel_angles,bxt_ch_set_vel_angles]]bxt_ch_set_vel_angles <magnitude>::
 Sets your speed (i.e. the magnitude of velocity) to `magnitude`, and sets the direction of your velocity to where you're currently looking at. If <<bxt_hud_velocity>> is enabled, the XYZ speed should have the same value as `magnitude`.
@@ -72,7 +80,11 @@ bxt_ch_set_vel_angles <pitch> <yaw> <magnitude>::
 Similar to the one argument version of <<bxt_ch_set_vel_angles>>, except the direction of your velocity will be pointing towards the specified angles, independent of your current viewing angles.
 
 [[bxt_novis,bxt_novis]]bxt_novis::
-Force the game to render the entire map, disregarding the PVS, allowing you to see more entities beyond the obstacles under <<bxt_wallhack>>. With this enabled, the frame rate will likely be affected. The game may also crash due to too many entities being rendered. 
+Force the engine to render the entire map, disregarding the PVS, allowing you to see more entities beyond the obstacles under <<bxt_wallhack>>. With this enabled, the frame rate will likely be affected. The game may also crash due to too many entities being rendered. Affects to game behaviour.
+
+bxt_render_far_entities::
+
+Force the server to render entities on the entire map, allowing you to see more beyond the obstacles under <<bxt_wallhack>>. Comparing to <<bxt_novis>> that doesn't affect to game behaviour.
 
 [[bxt_wallhack,bxt_wallhack]]bxt_wallhack::
 Good ol’ wallhack, allowing you to see entities and brushes through walls. This is useful for TASing or planning routes, when you want to observe what is happening behind some obstacles. By default, you cannot see very far behind obstacles due to the game only rendering planes within the PVS. To see the _entire map_, enable <<bxt_novis>>. You may also turn on <<bxt_wallhack_additive>> which may help making some entities more highlighted.
@@ -105,6 +117,10 @@ If *1*, you jump automatically when holding your jump key.
 
 bxt_autojump_prediction::
 Should be usually set to the same as <<bxt_autojump>>. Controls the autojump clientside prediction.
+
+bxt_autojump_priority::
+
+If enabled, autojump takes priority over ducktap.
 
 == Visuals
 
@@ -255,6 +271,12 @@ All `_anchor` settings accept two floating point numbers enclosed in double quot
 All custom HUD elements are _anchored_ to a point on the screen and _offset_ from that point. The anchor point is the location on the screen as a proportion of the screen width and height. For example, the speedometer by default has an anchor of *"0.5 1"*. This means the element should be anchored to horizontally halfway across the screen, and vertically at the bottom of the screen.
 
 The offset settings are used to offset the associated element from the anchor point. Using the speedometer example again, if the offset specified is *"10 -5"*, then the element will move to the right 10 pixels and up 5 pixels, relative to its anchor point. If the offset setting is empty, then the default offset will be used instead, which may not be *"0 0"*.
+
+== Viewmodel
+
+cl_righthand::
+
+If enabled, shows the weapon in lefthand. This is because most of HL weapon models is been at right-hand, while the CVar is designed for left-handed models as in CS games. It wouldn't break existed `cl_righthand` CVar in modifications, since it does **CVar_FindVar** check after `HUD_Init` function.
 
 == TAS
 
