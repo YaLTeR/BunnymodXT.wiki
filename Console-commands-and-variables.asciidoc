@@ -233,6 +233,14 @@ Displays a sprite-based HUD element indicating your horizontal speed. This is us
 bxt_hud_health::
 Displays the absolute health without overflowing and can display HP bigger than 255.
 
+bxt_hud_armor::
+
+Displays the armor in float value.
+
+bxt_hud_waterlevel::
+
+Displays the waterlevel state of player.
+
 bxt_hud_nihilanth::
 Displays information about Nihilanth's current AI state. _Health_ shows the Nihilanth's health. The lower the health, the higher the animation speed, which in turn causes _Level_ to increment faster.
 +
@@ -282,9 +290,17 @@ bxt_viewmodel_fov::
 
 Sets the field-of-view for the viewmodel.
 
+bxt_viewmodel_disable_idle::
+
+Disables the **idle** animations fof the viewmodel.
+
+bxt_viewmodel_disable_equip::
+
+Disables the **equip** animations fof the viewmodel.
+
 bxt_viewmodel_semitransparent::
 
-Sets the transparent for the viewmodel.
+Enables the transparent for the viewmodel.
 
 bxt_viewmodel_bob_angled::
 
