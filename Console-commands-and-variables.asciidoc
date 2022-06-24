@@ -282,15 +282,23 @@ bxt_viewmodel_fov::
 
 Sets the field-of-view for the viewmodel.
 
-cl_viewmodel_ofs_right::
+bxt_viewmodel_semitransparent::
+
+Sets the transparent for the viewmodel.
+
+bxt_viewmodel_bob_angled::
+
+Enables the angled weapon viewmodel bobbing.
+
+bxt_viewmodel_ofs_right::
 
 Viewmodel right offset.
 
-cl_viewmodel_ofs_forward::
+bxt_viewmodel_ofs_forward::
 
 Viewmodel forward offset.
 
-cl_viewmodel_ofs_up::
+bxt_viewmodel_ofs_up::
 
 Viewmodel up offset.
 
