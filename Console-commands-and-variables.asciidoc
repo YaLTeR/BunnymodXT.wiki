@@ -220,6 +220,14 @@ Adds a custom trigger in a form of axis-aligned cuboid with opposite corners at 
 
 Allows easier placement of custom triggers by simply looking at the begin point and end point of the trigger to be created (`+bxt_triggers_place` indicates the starting point of the trigger and `-bxt_triggers_place` indicates the end point).
 
+bxt_triggers_setcommand <command>::
+
+Sets the last placed trigger's command.
+
+bxt_triggers_setcommand <id> <command>::
+
+Sets the command of a trigger with the given id.
+
 bxt_triggers_color <r> <g> <b> <a>::
 
 Changes the color of all placed custom triggers.
