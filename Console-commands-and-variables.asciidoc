@@ -278,6 +278,22 @@ cl_righthand::
 
 If enabled, shows the weapon in lefthand. This is because most of HL weapon models is been at right-hand, while the CVar is designed for left-handed models as in CS games. It wouldn't break existed `cl_righthand` CVar in modifications, since it does **CVar_FindVar** check after `HUD_Init` function.
 
+bxt_viewmodel_fov::
+
+Sets the field-of-view for the viewmodel.
+
+cl_viewmodel_ofs_right::
+
+Viewmodel right offset.
+
+cl_viewmodel_ofs_forward::
+
+Viewmodel forward offset.
+
+cl_viewmodel_ofs_up::
+
+Viewmodel up offset.
+
 == TAS
 
 bxt_tas_loadscript <filename>::
