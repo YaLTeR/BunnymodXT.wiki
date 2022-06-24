@@ -23,6 +23,10 @@ bxt_disable_autosave::
 
 Disables the creating of autosaves.
 
+bxt_fix_mouse_horizontal_limit::
+
+Fixes the mouse horizontal move in HL modifications.
+
 == Run management
 
 === Timing
