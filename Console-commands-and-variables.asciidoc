@@ -19,6 +19,10 @@ Switch this to *1* only when using https://github.com/YaLTeR/TASView[TASView].
 _bxt_interprocess_reset::
 Resets the IPC. Use if TASView or BunnySplit integration breaks for some reason (should never happen).
 
+bxt_disable_autosave::
+
+Disables the creating of autosaves.
+
 == Run management
 
 === Timing
@@ -95,6 +99,10 @@ Enable to make scenes render in additive mode under <<bxt_wallhack>>. This may a
 bxt_wallhack_alpha <alpha>::
 Adjust the alpha transparency level of planes when wallhack is enabled. The `alpha` level should be between 0 and 1.
 
+bxt_disable_changelevel::
+
+Disables the activating of changelevel. Useful for routing CLDs.
+
 == Movement
 
 [[bxt_bhopcap,bxt_bhopcap]]bxt_bhopcap::
@@ -130,11 +138,19 @@ Removes all screen fades. The usefulness of this CVar is obvious: fades are anno
 [[bxt_show_triggers,bxt_show_triggers]]bxt_show_triggers::
 Visualizes trigger entities without them getting saved in demos. Different trigger types are displayed in different colors. Most triggers pulsate, while inactive triggers do not and will be displayed in dimmer colors. Examples of triggers that could be inactive are push and hurt triggers. If this does not work, try <<bxt_show_triggers_legacy>>.
 
-bxt_show_hidden_entities::
+[[bxt_show_hidden_entities,bxt_show_hidden_entities]]bxt_show_hidden_entities::
 Visualizes non-trigger entities that are invisible during normal gameplay but nevertheless exist. This CVar accepts *0*, *1*, *2*, or *3* as its sole parameter. The default is *0*. In general, the higher this the value, the more hidden entities will be made visible. These hidden entities may or may not be solid.
+
+bxt_show_hidden_entities_clientside::
+
+Visualizes non-trigger entities that are invisible during normal gameplay but nevertheless exist. Difference to <<bxt_show_hidden_entities> that it can be toggled in demos for visible or not.
 
 bxt_show_nodes::
 Visualizes AI nodes that are placed in the map by the map designer. These nodes are critical in directing NPC movements. For instance, the path a scientist takes to run away when being attacked by the player is controlled by the AI nodes. Typically, the game would attempt to select a series of nodes so that the NPC takes the hopefully shortest path to some destination. An NPC typically goes from node to node until it reaches the destination.
+
+bxt_show_displacer_earth_targets::
+
+Visualizes displacer's earth target entities that are placed in the map by the map designer.
 
 bxt_show_pickup_bbox <0|1|2>::
 Visualizes the pickup bounding box of collectible items and the "collecting bounding box" of the player. If these two bounding boxes intersect, the item will be picked up. *2* will cause the BXT to draw the faces for the player's bounding box.
@@ -268,6 +284,10 @@ bxt_hud_game_alpha_max_clientside::
 
 Forces the max alpha for in-game HUD elements without overriding the HUD colors.
 
+bxt_disable_nightvision_sprite::
+
+Disables the nightvision sprite in **HL: Opposing Force** and **CS: Condition Zero Deleted Scenes** games.
+
 bxt_disable_hud::
 
 Disables the in-game HUDs in modifications without `hud_draw` exist.
@@ -325,6 +345,10 @@ _Irritation_ can be 0, 1, 2, or 3; if 0, Nihilanth does not attack; if 1, _Level
 _Recharger_ indicates whether Nihilanth has found a health recharger crystal, allowing him to use it. 
 +
 _Spheres_ shows how many active spheres Nihilanth is currently holding. It goes from 0 to 20. Note that this number may not correspond to the number visual sprites floating around Nihilanth's head. _Spheres_ is helpful in an optimised run, because if the player saveloads when there are 10 or fewer spheres remaining, the rest of the spheres will be nullified, instantly causing Nihilanth to lose all health spheres. This in turn reduce the amount of damage needed to inflict upon Nihilanth to minimise its health, for reasons explained above.
+
+bxt_hud_gonarch::
+
+Displays information about Gonarch's current AI state. 
 
 bxt_hud_tas_editor_status::
 Displays information about the currently selected point in TAS editor edit mode.
