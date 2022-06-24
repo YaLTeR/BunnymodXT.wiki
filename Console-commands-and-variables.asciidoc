@@ -198,6 +198,10 @@ bxt_force_clear::
 
 Clear the GL buffer. The differences to `gl_clear` is that it always sets to specified color.
 
+bxt_force_fov::
+
+Overrides FOV when `default_fov` doesn't work.
+
 == HUD
 
 === General
@@ -316,11 +320,11 @@ Sets the field-of-view for the viewmodel.
 
 bxt_viewmodel_disable_idle::
 
-Disables the idle animations fof the viewmodel.
+Disables the idle animations for the viewmodel.
 
 bxt_viewmodel_disable_equip::
 
-Disables the equip animations fof the viewmodel.
+Disables the equip animations for the viewmodel.
 
 bxt_viewmodel_semitransparent::
 
