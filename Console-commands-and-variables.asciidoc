@@ -190,6 +190,14 @@ Prevents the game from rendering anything to the screen. This can be considered 
 +
 An automatic version of this is <<bxt_tas_norefresh_until_last_frames>>.
 
+bxt_show_only_viewmodel::
+
+Prevents the game from rendering anything to the screen, besides the viewmodel. Can be used together with `bxt_clear_green 1` to make screenshots of viewmodel on green background.
+
+bxt_force_clear::
+
+Clear the GL buffer. The differences to `gl_clear` is that it always sets to specified color.
+
 == HUD
 
 === General
@@ -201,6 +209,14 @@ Controls whether the custom HUD elements should be drawn. The default is *1*.
 
 bxt_hud_color::
 Specifies the color in which sprite-based custom HUD elements are drawn. The parameter may be of the format *"R G B"*, including the double quotes, where *R*, *G* and *B* are numbers between *0* and *255*. *R* is the red component, *G* is the green component, and *B* is the blue component. For instance, *"0 255 128"*. Alternatively, give an empty parameter or the text *auto* to specify the default yellowish color.
+
+bxt_hud_game_color::
+
+Specifies the color in which sprite-based in-game HUD elements are drawn.
+
+bxt_hud_game_alpha_max_clientside::
+
+Forces the max alpha for in-game HUD elements without overriding the HUD colors.
 
 bxt_hud_precision::
 Specifies how many digits to be printed after the decimal mark. The default is *6*. Note that this is not the same as the number of https://en.wikipedia.org/wiki/Significant_figures[significant figures]. While it may make the user feel good, printing more than the default number of digits is most often an exercise in futility even when planning.
@@ -292,11 +308,11 @@ Sets the field-of-view for the viewmodel.
 
 bxt_viewmodel_disable_idle::
 
-Disables the **idle** animations fof the viewmodel.
+Disables the idle animations fof the viewmodel.
 
 bxt_viewmodel_disable_equip::
 
-Disables the **equip** animations fof the viewmodel.
+Disables the equip animations fof the viewmodel.
 
 bxt_viewmodel_semitransparent::
 
