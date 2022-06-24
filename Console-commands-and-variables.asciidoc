@@ -218,6 +218,14 @@ bxt_hud_game_alpha_max_clientside::
 
 Forces the max alpha for in-game HUD elements without overriding the HUD colors.
 
+bxt_disable_hud::
+
+Disables the in-game HUDs in modifications without `hud_draw` exist.
+
+bxt_disable_vgui::
+
+Disables the VGUI HUD elements.
+
 bxt_hud_precision::
 Specifies how many digits to be printed after the decimal mark. The default is *6*. Note that this is not the same as the number of https://en.wikipedia.org/wiki/Significant_figures[significant figures]. While it may make the user feel good, printing more than the default number of digits is most often an exercise in futility even when planning.
 
