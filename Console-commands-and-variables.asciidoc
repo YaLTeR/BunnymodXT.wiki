@@ -289,8 +289,8 @@ The following settings universally accept either *0* or *1* to control if the as
 bxt_hud_distance::
 Displays the horizontal, vertical, and the 3D distances from your eyes to the point on the surface under the crosshair. This may be used for quick-and-dirty range finding without resorting to map viewers. For instance, knowing the distance from one point to the other can be important in deciding how much health should be devoted to http://wiki.sourceruns.org/wiki/Damage_Boosting[damage boosting] for that particular line segment. In practice, precise measurements are very rarely needed.
 
-bxt_hud_entity_hp::
-Displays the health of the entity under the crosshair. Most entities have a health of zero, especially if they are not damageable. The health information can alternatively be obtained by running http://wiki.sourceruns.org/wiki/Impulse[`impulse 103`] in the console only on entities with AI. Such entities include the scientists and barney guards. Nevertheless, it is much more convenient to have this information displayed on screen. This HUD element has obvious use for planning.
+bxt_hud_entity_info::
+Displays the needed information about of the entity on screen. This HUD element has obvious use for planning. If `bxt_hud_entity_info` is `2`, displays a lot of more detailed info about entity.
 
 bxt_hud_jumpspeed::
 Displays the speed recorded immediately after the previous jump. Objectively, this is far from being a useful measurement, but many find it psychologically beneficial to enable this HUD element.
