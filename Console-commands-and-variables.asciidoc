@@ -190,6 +190,14 @@ Prevents the game from rendering anything to the screen. This can be considered 
 +
 An automatic version of this is <<bxt_tas_norefresh_until_last_frames>>.
 
+bxt_water_remove::
+
+Remove visible of water. Recommended to use together with `r_novis 1`.
+
+bxt_skybox_remove::
+
+Remove visible of skybox.
+
 bxt_show_only_viewmodel::
 
 Prevents the game from rendering anything to the screen, besides the viewmodel. Can be used together with `bxt_clear_green 1` to make screenshots of viewmodel on green background.
