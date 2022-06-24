@@ -308,6 +308,52 @@ All custom HUD elements are _anchored_ to a point on the screen and _offset_ fro
 
 The offset settings are used to offset the associated element from the anchor point. Using the speedometer example again, if the offset specified is *"10 -5"*, then the element will move to the right 10 pixels and up 5 pixels, relative to its anchor point. If the offset setting is empty, then the default offset will be used instead, which may not be *"0 0"*.
 
+=== Custom crosshairs
+
+bxt_cross::
+
+If 1, a custom crosshair will be drawn.
+
+bxt_cross_alpha <alpha>::
+
+Crosshair opacity. Value range: 0–255.
+
+bxt_cross_circle_radius::
+
+Controls the radius of the circle that is drawn around the crosshair. Set to 0 to disable it completely.
+
+bxt_cross_color <r> <g> <b>::
+
+The color of the crosshair in RGB format. For example: "0 255 128"
+
+bxt_cross_dot_size::
+
+Size of the dot at the center of the crosshair. Set to 0 to disable it completely.
+
+bxt_cross_dot_color <r> <g> <b>::
+
+The color of the crosshair dot in RGB format. If empty, dot is the same color as the rest of the crosshair.
+
+bxt_cross_gap::
+
+Crosshair gap size.
+
+bxt_cross_size::
+
+Controls the size/length of the crosshair.
+
+bxt_cross_thickness::
+
+Controls the thickness of the crosshair.
+
+bxt_cross_outline::
+
+Controls the size of an outline around the crosshair. Set to 0 if you do not wish to have an outline.
+
+bxt_cross_{top,bottom,left,right}_line::
+
+Controls the sizes of the corresponding crosshair lines.
+
 == Viewmodel
 
 cl_righthand::
