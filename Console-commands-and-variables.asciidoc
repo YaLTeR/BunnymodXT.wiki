@@ -79,7 +79,7 @@ Sets your velocity components to the specified values. This is useful for simula
 
 bxt_set_angles <pitch> <yaw> <roll>::
 
-Sets your viewangles to the specified values. If "roll" argument not specified, it sets to 0 as default.
+Sets your viewangles to the specified values. If the `roll` argument is not specified, it defaults to 0.
 
 [[bxt_ch_set_vel_angles,bxt_ch_set_vel_angles]]bxt_ch_set_vel_angles <magnitude>::
 Sets your speed (i.e. the magnitude of velocity) to `magnitude`, and sets the direction of your velocity to where you're currently looking at. If <<bxt_hud_velocity>> is enabled, the XYZ speed should have the same value as `magnitude`.
@@ -147,7 +147,7 @@ Visualizes non-trigger entities that are invisible during normal gameplay but ne
 
 bxt_show_hidden_entities_clientside::
 
-Visualizes non-trigger entities that are invisible during normal gameplay but nevertheless exist. Difference to <<bxt_show_hidden_entities> that it can be toggled in demos for visible or not.
+Visualizes non-trigger entities that are invisible during normal gameplay but nevertheless exist. Difference to <<bxt_show_hidden_entities>> that it can be toggled in demos for visible or not.
 
 bxt_show_nodes::
 Visualizes AI nodes that are placed in the map by the map designer. These nodes are critical in directing NPC movements. For instance, the path a scientist takes to run away when being attacked by the player is controlled by the AI nodes. Typically, the game would attempt to select a series of nodes so that the NPC takes the hopefully shortest path to some destination. An NPC typically goes from node to node until it reaches the destination.
