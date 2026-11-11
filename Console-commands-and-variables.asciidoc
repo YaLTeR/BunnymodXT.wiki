@@ -16,7 +16,7 @@ Equivalent of `wait;wait;\...;wait` with `number` of waits. For instance, `w 3` 
 bxt_interprocess_enable::
 Switch this to *1* only when using https://github.com/YaLTeR/TASView[TASView].
 
-_bxt_interprocess_reset::
+[[_bxt_interprocess_reset,_bxt_interprocess_reset]]_bxt_interprocess_reset::
 Resets the IPC. Use if TASView or BunnySplit integration breaks for some reason (should never happen).
 
 bxt_disable_autosave::
@@ -27,11 +27,60 @@ bxt_fix_mouse_horizontal_limit::
 
 Fixes the mouse horizontal move in HL modifications.
 
+bxt_append <command>::
+Appends `command` to the end of the command buffer, so it runs after everything already queued. Quote it if it contains spaces, for example `bxt_append "echo done"`.
+
+_bxt_debug_dump <type>::
+For debugging BXT. `_bxt_debug_dump sizeof` prints the sizes of the engine structures BXT was built with. It's the only type.
+
+bxt_enable_big_map::
+Raises the map size limit from ±4096 to ±32768 units, and the networked velocity limit to ±8192. Run it in the main menu or as a launch argument. Restart the game to undo it.
+
+[[bxt_fire_on_button_command,bxt_fire_on_button_command]]bxt_fire_on_button_command::
+Command to run when a button whose target is <<bxt_fire_on_button_target>> is used. Both variables must be set. It runs on every use, even while the button is locked or still moving, and never for buttons that are pressed by touching them.
+
+[[bxt_fire_on_button_target,bxt_fire_on_button_target]]bxt_fire_on_button_target::
+Target name for <<bxt_fire_on_button_command>>: the command runs when a button that targets this name is used.
+
+[[bxt_fire_on_mm_command,bxt_fire_on_mm_command]]bxt_fire_on_mm_command::
+Command to run when the `multi_manager` named <<bxt_fire_on_mm_targetname>> fires. Both variables must be set. One activation can run the command several times, since it runs each time the `multi_manager` fires some of its targets, for example once for each different delay.
+
+[[bxt_fire_on_mm_targetname,bxt_fire_on_mm_targetname]]bxt_fire_on_mm_targetname::
+Name of the `multi_manager` that runs <<bxt_fire_on_mm_command>> when it fires.
+
+bxt_fire_on_stuck::
+Command to run each time you get stuck in something, as detected by the game's movement code.
+
+bxt_fix_changelevel_in_coop::
+If set to *1* while `coop` is *1*, level transitions use `changelevel` instead of `changelevel2`, so the landmark is ignored.
+
+bxt_get_pos::
+Prints your view angles and position to the console as `bxt_set_angles` and `bxt_ch_set_pos` commands, a `bxt_cam_fixed` command for the current view, and the point you are looking at. If <<bxt_hud_origin>> is *2*, `bxt_ch_set_pos` uses the camera position instead. Similar to `getpos` in HL2 games.
+
+bxt_get_server_time::
+Prints the current server time to the console.
+
+_bxt_interprocess_stop::
+Shuts down the IPC used for TASView and BunnySplit integration. Run <<_bxt_interprocess_reset>> to start it again.
+
+[[bxt_print_entities,bxt_print_entities]]bxt_print_entities [name] [name2]::
+Prints entities to the console with their index, classname, name, target, health and position, and damage for doors, rotating entities and trains. For brush entities, the position is the center of their bounding box.
+- With no arguments, prints all entities,
+- `bxt_print_entities <name>` prints entities whose classname, name or target is `name`,
+- `bxt_print_entities <classname1> <classname2>` prints entities with either classname,
+- `bxt_print_entities <text> *` prints entities whose classname contains `text`.
+
+bxt_print_entities_by_index <index> [max_index]::
+Prints the entity with the given index, or all entities with indices from `index` to `max_index` inclusive, in the same format as <<bxt_print_entities>>.
+
+bxt_remove_fps_limit::
+If set to *1*, removes the engine's FPS limit: on WON, the 100 FPS cap. On the Steam version it only works with `sv_cheats 1`, and on some engine versions it does nothing.
+
 == Run management
 
 === Timing
 
-bxt_timer_autostop::
+[[bxt_timer_autostop,bxt_timer_autostop]]bxt_timer_autostop::
 If set to *1*, the in-game timer started by <<bxt_timer_start>> will stop automatically on game end events as specified by the speedrunning rules (like Nihilanth's death for Half-Life). Not all games and mods are supported.
 
 [[bxt_timer_start,bxt_timer_start]]bxt_timer_start::
@@ -40,7 +89,7 @@ Starts the in-game timer. <<bxt_hud_timer>> must be enabled for the time display
 bxt_timer_stop::
 Stops the in-game timer.
 
-bxt_timer_reset::
+[[bxt_timer_reset,bxt_timer_reset]]bxt_timer_reset::
 Stops and resets the in-game timer.
 
 _bxt_bunnysplit_time_update_frequency::
@@ -51,8 +100,94 @@ At most, how many times per second to send time updates to https://github.com/Ya
 [[bxt_record,bxt_record]]bxt_record <filename>::
 Invokes `record filename` as soon as possible. For example, you can use it like this: `map c1a0;bxt_record demo`. If you were to use the normal `record` here it wouldn't work because the map wouldn't have been loaded by the time the command is executed.
 
-bxt_autorecord <filename>::
+[[bxt_autorecord,bxt_autorecord]]bxt_autorecord <filename>::
 Similar to <<bxt_record>>, but records `filename_1`, `filename_2`, `filename_3`, and so on, each time a save is loaded. For instance, `map c1a0;bxt_autorecord demo` will cause `demo_1` to begin recording as soon as possible. If you then load up a save, `demo_1` will stop and `demo_2` will begin. 
+
+bxt_allow_keypresses_in_demo::
+If set to *1*, key presses during demo playback are handled as if no demo were playing, so your key binds work while watching a demo.
+
+bxt_disable_gamedir_check_in_demo::
+If set to *1*, skips the engine's game directory check while playing back a demo, so demos recorded in a different game directory can be played.
+
+bxt_get_steamid_from_demo::
+During demo playback, prints the SteamID of the player who recorded the demo, in both 32-bit and 64-bit form.
+
+_bxt_save_runtime_data_in_demos::
+If set to *1*, BXT stores extra encrypted data in the demos you record: the BXT version and game build, all cvar values when recording starts, the in-game timer, every executed console command with bound commands, alias expansions and config script contents, player health changes, split and custom trigger activations, and the end of the game. When playing the demo, BXT reads the timer data back to show the timer. If set to *0*, none of this is written.
+
+bxt_stop_demo_on_changelevel::
+If set to *1*, stops the demo being recorded on a level transition. With <<bxt_autorecord>>, the next demo then starts after the transition.
+
+=== Splits
+
+bxt_split <name>::
+Sends a split named `name` to https://github.com/YaLTeR/LiveSplit.BunnySplit[BunnySplit], which splits if that name is in its list of maps to split on, and prints the time and your speed to the console. It's for scripts and custom triggers, which may not be allowed in runs, so check your category's rules.
+
+[[bxt_splits_add_entity,bxt_splits_add_entity]]bxt_splits_add_entity <target_name> [map_name]::
+Adds a split that is reached when an entity with the given name is activated, for example a door, a button or a `multi_manager`. If `map_name` is given, the split only works on that map. The name is also the split name sent to BunnySplit. A split is reached only once until <<bxt_timer_reset>>. If several splits have the same name, only the first one added can be reached this way. A button counts as activated as soon as it's used, even while it's locked.
+
+bxt_splits_add_trigger <x1> <y1> <z1> <x2> <y2> <z2> [map_name] [name]::
+Adds a split trigger: a box with opposite corners at (x1, y1, z1) and (x2, y2, z2). The split is reached when you touch it. If `map_name` is given, the split only works on that map. `name` is the split name sent to BunnySplit. A split is reached only once until <<bxt_timer_reset>>.
+
+bxt_splits_autorecord_on_first_split::
+If set to a name, starts <<bxt_autorecord>> with that name when you reach the first split.
+
+bxt_splits_clear::
+Deletes all splits.
+
+[[bxt_splits_color,bxt_splits_color]]bxt_splits_color::
+Color of the splits shown by <<bxt_show_splits>>, as `r g b a` with values from *0* to *255*. If empty, the default color is used.
+
+bxt_splits_delete [name|id]::
+Deletes the last added split. If a split name or id is given, deletes that split instead.
+
+[[bxt_splits_end_on_last_split,bxt_splits_end_on_last_split]]bxt_splits_end_on_last_split::
+If set to *1*, reaching the last remaining split counts as the end of the game, like the end events used by <<bxt_timer_autostop>>.
+
+bxt_splits_export <cmd|script>::
+Prints commands that recreate all splits to the console: on one line separated by `;` with `cmd`, or one per line with `script`.
+
+bxt_splits_list [map_name]::
+Prints all splits with their id, name, map, corners and what they track. If `map_name` is given, only lists splits limited to that map. The numbers in that list start from *1* and aren't split ids.
+
++bxt_splits_place::
+Places a split trigger where you look, like `+bxt_triggers_place`: pressing sets one corner, the opposite corner follows your aim while the key is held, and releasing finishes the split. The split is limited to the current map.
+
+bxt_splits_print::
+If set to *1*, prints a line to the console when you reach a split, with the time, speed, tracked position values, split name and map.
+
+bxt_splits_print_times::
+Prints the times of all splits reached so far, along with their speeds and tracked positions.
+
+bxt_splits_print_times_at_end::
+If set to *1*, prints the times of all reached splits when the game ends, on the end events used by <<bxt_timer_autostop>> or through <<bxt_splits_end_on_last_split>>.
+
+bxt_splits_set_map [name|id] <map_name>::
+Limits the last added split to the given map. If a split name or id comes first, changes that split instead.
+
+bxt_splits_set_name [name|id] <new_name>::
+Sets the last added split's name. If a split name or id comes first, renames that split instead. The name is what BunnySplit receives when the split is reached. For splits added with <<bxt_splits_add_entity>>, it's also the entity name they wait for.
+
+bxt_splits_start_timer_on_first_split::
+If set to *1*, resets and starts the in-game timer when you reach the first split.
+
+[[bxt_splits_track_horizontal_speed,bxt_splits_track_horizontal_speed]]bxt_splits_track_horizontal_speed [name|id] <0|1>::
+Sets whether the given split, or the last added one, includes horizontal velocity in the speed it prints. On by default. With <<bxt_splits_track_vertical_speed>> also on, the full 3D speed is printed.
+
+[[bxt_splits_track_vertical_speed,bxt_splits_track_vertical_speed]]bxt_splits_track_vertical_speed [name|id] <0|1>::
+Sets whether the given split, or the last added one, includes vertical velocity in the speed it prints. Off by default. On its own, the vertical speed is printed. With <<bxt_splits_track_horizontal_speed>> also on, the full 3D speed is printed.
+
+bxt_splits_track_x [name|id] <0|1>::
+Sets whether the given split, or the last added one, prints your X coordinate when you reach it.
+
+bxt_splits_track_y [name|id] <0|1>::
+Sets whether the given split, or the last added one, prints your Y coordinate when you reach it.
+
+bxt_splits_track_z [name|id] <0|1>::
+Sets whether the given split, or the last added one, prints your Z coordinate when you reach it.
+
+[[bxt_show_splits,bxt_show_splits]]bxt_show_splits::
+Draws the splits for the current map. The color is set with <<bxt_splits_color>>.
 
 == Cheat commands
 
@@ -70,11 +205,7 @@ Sets your position to the specified coordinates.
 bxt_ch_set_pos_offset <dx> <dy> <dz>::
 Offsets your position by the specified amount. This is equivalent to adding `dx`, `dy`, and `dz` to the current position.
 
-bxt_ch_get_pos::
-
-Dumps viewangles and player position to the console, similar to `getpos` in HL2 games. If `bxt_hud_origin 2` enabled, replaces with camera position.
-
-bxt_ch_set_vel <vx> <vy> <vz>::
+[[bxt_ch_set_vel,bxt_ch_set_vel]]bxt_ch_set_vel <vx> <vy> <vz>::
 Sets your velocity components to the specified values. This is useful for simulating damage boosting without doing the actual boost manually and worrying about the health.
 
 bxt_set_angles <pitch> <yaw> <roll>::
@@ -107,6 +238,99 @@ bxt_disable_changelevel::
 
 Disables the activating of changelevel. Useful for routing CLDs.
 
+noclip::
+In the Steam version of Cry of Fear, the game removes the engine's `noclip` command, and BXT adds it back. BXT also stops Cry of Fear from turning noclip off while `sv_cheats` is *1*.
+
+notarget::
+In the Steam version of Cry of Fear, the game removes the engine's `notarget` command, and BXT adds it back.
+
+bxt_give <classname>::
+Gives you the item with the given classname, such as `weapon_crowbar` or `item_suit`, the same way the game's `give` command does: the entity is spawned at your position and made to touch you.
+
+bxt_ch_entity_set_health <health> [entity_index]::
+Sets the health of the entity you're looking at, or of the entity with the given index. See <<bxt_print_entities>> for indices.
+
+[[bxt_ch_fix_sticky_slide,bxt_ch_fix_sticky_slide]]bxt_ch_fix_sticky_slide::
+If set to *1*, unsticks you when you get stuck sliding on a slope: if a frame leaves you in the same spot with no horizontal velocity although you were moving, you're moved vertically by <<bxt_ch_fix_sticky_slide_offset>> units and your velocity from before that frame is restored. Requires `sv_cheats 1`.
+
+[[bxt_ch_fix_sticky_slide_offset,bxt_ch_fix_sticky_slide_offset]]bxt_ch_fix_sticky_slide_offset::
+How many units <<bxt_ch_fix_sticky_slide>> moves you to get you unstuck. You're moved up, or down if the slope is above you.
+
+bxt_ch_get_other_player_info::
+Prints your player's client maxspeed, movetype, health, armor, water level and type, max health, gravity, friction, flags, `bInDuck`, base velocity, server punch angle, and the `iuser`, `fuser` and `vuser` fields to the console.
+
+bxt_ch_get_vel::
+Prints your velocity to the console as a <<bxt_ch_set_vel>> command, along with your horizontal speed and full 3D speed.
+
++bxt_ch_hook::
+Grappling hook. Pressing it picks the point you're looking at, up to 8192 units away. While it's held, a beam is drawn to that point and every frame your velocity is set to point at it, with the speed from <<bxt_ch_hook_speed>>.
+
+[[bxt_ch_hook_speed,bxt_ch_hook_speed]]bxt_ch_hook_speed::
+The speed, in units per second, at which `+bxt_ch_hook` pulls you.
+
+bxt_ch_monster_set_origin::
+Moves a monster. Only entities flagged as monsters are affected.
+- `bxt_ch_monster_set_origin <entity_index>` moves the monster with that index to your position,
+- `bxt_ch_monster_set_origin <entity_index> <offset_z>` moves it up by `offset_z` units, or down if negative,
+- `bxt_ch_monster_set_origin <x> <y> <z>` moves the monster you're looking at to the given coordinates,
+- `bxt_ch_monster_set_origin <x> <y> <z> <entity_index>` moves the monster with that index to the given coordinates.
+
+bxt_ch_noclip_speed::
+Sets your speed in noclip, in units per second. *0* keeps the game's normal noclip speed.
+
+bxt_ch_teleport_to_entity <index>::
+Teleports you to the entity with the given index. See <<bxt_print_entities>> for indices. For brush entities such as triggers, you're placed at the center of their bounding box.
+
+[[bxt_ch_trigger_tp_keeps_momentum,bxt_ch_trigger_tp_keeps_momentum]]bxt_ch_trigger_tp_keeps_momentum::
+If set to *1*, `trigger_teleport` doesn't reset your velocity and view angles. What is kept is set by <<bxt_ch_trigger_tp_keeps_momentum_velocity>> and <<bxt_ch_trigger_tp_keeps_momentum_viewangles>>. Requires `sv_cheats 1`.
+
+[[bxt_ch_trigger_tp_keeps_momentum_velocity,bxt_ch_trigger_tp_keeps_momentum_velocity]]bxt_ch_trigger_tp_keeps_momentum_velocity::
+If set to *1*, <<bxt_ch_trigger_tp_keeps_momentum>> keeps your velocity through teleports. See also <<bxt_ch_trigger_tp_keeps_momentum_velocity_redirect>>.
+
+[[bxt_ch_trigger_tp_keeps_momentum_velocity_redirect,bxt_ch_trigger_tp_keeps_momentum_velocity_redirect]]bxt_ch_trigger_tp_keeps_momentum_velocity_redirect::
+If set to *1*, instead of keeping your velocity unchanged, <<bxt_ch_trigger_tp_keeps_momentum_velocity>> keeps only your horizontal speed and points it in the direction the teleport destination faces, as Adrenaline Gamer does.
+
+[[bxt_ch_trigger_tp_keeps_momentum_viewangles,bxt_ch_trigger_tp_keeps_momentum_viewangles]]bxt_ch_trigger_tp_keeps_momentum_viewangles::
+If set to *1*, <<bxt_ch_trigger_tp_keeps_momentum>> keeps your view angles through teleports instead of turning you to face the destination's direction.
+
+bxt_ch_trigger_tp_landmark::
+If set to *1*, `trigger_teleport` entities that have a `landmark` keyvalue keep your offset from the landmark entity: you arrive at the same offset from the teleport destination. Requires `sv_cheats 1`.
+
+=== Checkpoints
+
+[[bxt_ch_checkpoint_create,bxt_ch_checkpoint_create]]bxt_ch_checkpoint_create::
+Creates a checkpoint storing your position, velocity, view angles, duck state and gravity. Checkpoints get ids *1*, *2*, *3*, and so on in the order they're created. Use <<bxt_ch_checkpoint_goto>> to return to one.
+
+bxt_ch_checkpoint_current::
+Goes to the current checkpoint: the one you last went to with a checkpoint command, shown by <<bxt_hud_checkpoint>>. If you haven't gone to any yet, goes to the last checkpoint.
+
+[[bxt_ch_checkpoint_goto,bxt_ch_checkpoint_goto]]bxt_ch_checkpoint_goto [id]::
+Goes to the checkpoint with the given id, or to the last one if no valid id is given. Restores the stored position, view angles and gravity. If <<bxt_ch_checkpoint_with_vel>> is enabled, it restores the velocity too, otherwise you stop. If you were ducking when the checkpoint was created, you're ducked, otherwise your duck state is left as it is. Also clears your punch angle and, in Counter-Strike, resets stamina.
+
+bxt_ch_checkpoint_next::
+Goes to the checkpoint after the current one. Does nothing if the current checkpoint is the last one.
+
+bxt_ch_checkpoint_prev::
+Goes to the checkpoint before the current one. Does nothing if the current checkpoint is the first one.
+
+bxt_ch_checkpoint_remove [id]::
+Deletes the checkpoint with the given id, or the last one if no valid id is given. The ids of the checkpoints after it go down by one.
+
+bxt_ch_checkpoint_remove_after <id>::
+Deletes all checkpoints after the one with the given id.
+
+bxt_ch_checkpoint_reset::
+Deletes all checkpoints.
+
+bxt_ch_checkpoint_onground_only::
+If set to *1*, <<bxt_ch_checkpoint_create>> only creates a checkpoint while you're on the ground, on a ladder, or on a slope too steep to stand on.
+
+[[bxt_ch_checkpoint_with_vel,bxt_ch_checkpoint_with_vel]]bxt_ch_checkpoint_with_vel::
+If set to *1*, going to a checkpoint also restores the velocity saved with it. If set to *0*, you stop instead.
+
+_bxt_ch_checkpoint_reset_on_disconnect::
+If set to *1*, going to checkpoints stops working once the game drops out of a map, for example after a disconnect, until you create a new checkpoint. Creating and removing checkpoints still works, and the stored ones aren't deleted and become usable again after that. Set to *0* to keep using them right away.
+
 == Movement
 
 [[bxt_bhopcap,bxt_bhopcap]]bxt_bhopcap::
@@ -134,6 +358,21 @@ bxt_autojump_priority::
 
 If enabled, autojump takes priority over ducktap.
 
+bxt_anglespeed_cap::
+Counter-Strike 1.6 only. If set to *0*, removes the client's cap on yaw and pitch turning speed.
+
+bxt_force_duck::
+If set to *1*, you are always ducking, as if `+duck` were held.
+
+bxt_force_jumpless::
+If set to *1*, disables jumping, including off ladders.
+
+bxt_remove_stamina::
+Removes stamina. In Counter-Strike, jumping no longer slows you down. In Cry of Fear, stamina becomes infinite.
+
+bxt_speed_scaling::
+Counter-Strike 1.6 only, and Condition Zero: Deleted Scenes on Linux. If set to *0*, the client no longer scales your movement input down to your maximum speed.
+
 == Visuals
 
 bxt_fade_remove::
@@ -159,10 +398,10 @@ Visualizes displacer's earth target entities that are placed in the map by the m
 bxt_show_pickup_bbox <0|1|2>::
 Visualizes the pickup bounding box of collectible items and the "collecting bounding box" of the player. If these two bounding boxes intersect, the item will be picked up. *2* will cause the BXT to draw the faces for the player's bounding box.
 
-bxt_freecam <0|1>::
+[[bxt_freecam,bxt_freecam]]bxt_freecam <0|1>::
 Enables the freecam mode. Like noclip, but only the camera moves, not the actual player. Most useful while the game is paused.
 
-bxt_collision_depth_map::
+[[bxt_collision_depth_map,bxt_collision_depth_map]]bxt_collision_depth_map::
 Uses collision ray tracing to display the collision depth map.
 
 bxt_collision_depth_map_max_depth::
@@ -210,29 +449,97 @@ Prevents the game from rendering anything to the screen. This can be considered 
 +
 An automatic version of this is <<bxt_tas_norefresh_until_last_frames>>.
 
-bxt_water_remove::
+[[bxt_water_remove,bxt_water_remove]]bxt_water_remove::
 
 Remove visible of water. Recommended to use together with `r_novis 1`.
 
-bxt_skybox_remove::
+[[bxt_skybox_remove,bxt_skybox_remove]]bxt_skybox_remove::
 
 Remove visible of skybox.
 
-bxt_show_only_viewmodel::
-
-Prevents the game from rendering anything to the screen, besides the viewmodel. Can be used together with `bxt_clear_green 1` to make screenshots of viewmodel on green background.
-
-bxt_force_clear::
+[[bxt_force_clear,bxt_force_clear]]bxt_force_clear::
 
 Clear the GL buffer. The differences to `gl_clear` is that it always sets to specified color.
 
-bxt_force_fov::
+[[bxt_force_fov,bxt_force_fov]]bxt_force_fov::
 
 Overrides FOV when `default_fov` doesn't work.
 
+[[bxt_clear_color,bxt_clear_color]]bxt_clear_color::
+The color the screen is cleared to when <<bxt_disable_world>>, <<bxt_water_remove>>, <<bxt_skybox_remove>>, <<bxt_force_clear>> or <<bxt_wallhack>> is active. The format is *"R G B"*, with each component between *0* and *255*. If empty, black is used.
+
+bxt_collision_depth_map_fov::
+Field of view for <<bxt_collision_depth_map>>. Below *1*, it uses <<bxt_force_fov>> if that is set, and `default_fov` otherwise. The value is clamped between *30* and *150*.
+
+bxt_disable_brush_entities::
+Hides brush entities. Brush entities with the `kRenderTransColor` render mode or the `kRenderFxTrigger` render effect, such as triggers shown by <<bxt_show_triggers_legacy>>, are still drawn. Without `sv_cheats 1`, players are hidden too.
+
+bxt_disable_particles::
+Stops particles from being drawn.
+
+bxt_disable_player_corpses::
+When playing back a demo, hides player corpses.
+
+bxt_disable_sprite_entities::
+Hides entities that use sprite models.
+
+bxt_disable_studio_entities::
+Hides entities that use studio models, such as NPCs, players and items. The viewmodel is not affected.
+
+[[bxt_disable_world,bxt_disable_world]]bxt_disable_world::
+Stops the world from being drawn, and the screen is cleared to <<bxt_clear_color>> instead. Entities are still drawn, but without `sv_cheats 1` players are hidden.
+
+bxt_fix_widescreen_fov::
+If set to *1*, treats the FOV as if it were for a 4:3 screen and widens it for your aspect ratio, so widescreen shows more at the sides instead of less at the top and bottom. The result is clamped between *10* and *150*. Works together with <<bxt_force_fov>>.
+
+bxt_force_zmax::
+If set to a non-zero value, uses it in place of `sv_zmax`, the maximum view distance.
+
+bxt_hide_other_players::
+When playing back a demo, hides all players except the one you are spectating.
+
+bxt_remove_punchangles::
+Removes view punch, such as the kick from firing weapons. Requires `sv_cheats 1`.
+
+bxt_shake_remove::
+Removes screen shakes. Requires `sv_cheats 1`.
+
+[[bxt_show_bullets,bxt_show_bullets]]bxt_show_bullets::
+Draws the paths of the last 12 bullets you fired. Paths that hit a non-brush entity, a `func_breakable` or a `func_pushable` are opaque, and the rest are translucent. Clear them with <<bxt_show_bullets_clear>>.
+
+[[bxt_show_bullets_clear,bxt_show_bullets_clear]]bxt_show_bullets_clear::
+Clears the bullet paths drawn by <<bxt_show_bullets>>.
+
+[[bxt_show_bullets_enemy,bxt_show_bullets_enemy]]bxt_show_bullets_enemy::
+Like <<bxt_show_bullets>>, but for the last 20 bullets fired by other entities, such as NPCs. Clear them with <<bxt_show_bullets_enemy_clear>>.
+
+[[bxt_show_bullets_enemy_clear,bxt_show_bullets_enemy_clear]]bxt_show_bullets_enemy_clear::
+Clears the bullet paths drawn by <<bxt_show_bullets_enemy>>.
+
+bxt_show_monster_bbox::
+Draws the bounding boxes of all monsters as wireframes. *2* also draws their faces.
+
+bxt_show_only_players::
+Hides all entities except players. The world and the viewmodel are still drawn. Requires `sv_cheats 1`.
+
+bxt_show_player_bbox::
+Draws your bounding box as a wireframe. *2* also draws its faces.
+
+bxt_show_triggers_legacy_alpha::
+Opacity of triggers shown by <<bxt_show_triggers_legacy>>, from *0* to *255*.
+
+[[bxt_skybox_name,bxt_skybox_name]]bxt_skybox_name::
+The skybox loaded by <<bxt_skybox_reload>> when it's run without an argument.
+
+[[bxt_skybox_reload,bxt_skybox_reload]]bxt_skybox_reload [name]::
+Loads the skybox `name`, given in the same format as `sv_skyname`. Without an argument, loads the skybox set in <<bxt_skybox_name>>, or does nothing if that is empty.
+
+bxt_unlock_camera_during_pause::
+If set to *1*, the view keeps updating while the game is paused, so you can look around. <<bxt_freecam>> does this automatically.
+
 === Custom triggers
 
-bxt_triggers_add <x1> <y1> <z1> <x2> <y2> <z2>::
+[[bxt_triggers_add,bxt_triggers_add]]bxt_triggers_add <x1> <y1> <z1> <x2> <y2> <z2>::
 
 Adds a custom trigger in a form of axis-aligned cuboid with opposite corners at coordinates (x1, y1, z1) and (x2, y2, z2).
 
@@ -240,7 +547,7 @@ Adds a custom trigger in a form of axis-aligned cuboid with opposite corners at 
 
 Allows easier placement of custom triggers by simply looking at the begin point and end point of the trigger to be created (`+bxt_triggers_place` indicates the starting point of the trigger and `-bxt_triggers_place` indicates the end point).
 
-bxt_triggers_setcommand <command>::
+[[bxt_triggers_setcommand,bxt_triggers_setcommand]]bxt_triggers_setcommand <command>::
 
 Sets the last placed trigger's command.
 
@@ -268,6 +575,9 @@ bxt_triggers_delete <id>::
 
 Deletes the last placed trigger. If an id is given, deletes the trigger with the given id.
 
+bxt_show_custom_triggers::
+Controls whether custom triggers placed with <<bxt_triggers_add>> or `+bxt_triggers_place` are drawn. Hidden triggers still work.
+
 == HUD
 
 === General
@@ -284,9 +594,11 @@ bxt_hud_game_color::
 
 Specifies the color in which sprite-based in-game HUD elements are drawn.
 
-bxt_hud_game_alpha_max_clientside::
+[[bxt_hud_game_alpha,bxt_hud_game_alpha]]bxt_hud_game_alpha::
+Sets the opacity of the game's own HUD elements, from *1* to *255*. *0* keeps the game's default. It doesn't affect the pickup history, damage icons or pain indicators. For the damage icons, see <<bxt_hud_game_alpha_damage>>.
 
-Forces the max alpha for in-game HUD elements without overriding the HUD colors.
+[[bxt_hud_game_alpha_damage,bxt_hud_game_alpha_damage]]bxt_hud_game_alpha_damage::
+If set to *1*, the damage icons also use <<bxt_hud_game_alpha>>, pulsing between *0* and that value.
 
 bxt_disable_nightvision_sprite::
 
@@ -306,6 +618,12 @@ Specifies how many digits to be printed after the decimal mark. The default is *
 [[bxt_hud_useables_radius,bxt_hud_useables_radius]]bxt_hud_useables_radius::
 The search radius for <<bxt_hud_useables>>. The default is *64*, which is the default search radius the game uses to determine if an entity is close enough to be used. Only entities within this radius will be marked when <<bxt_hud_useables>> is enabled.
 
+bxt_hud_health_override_in_demo::
+When playing back a demo, <<bxt_hud_health>> shows this value instead of the player's health. *0* turns the override off.
+
+bxt_hud_incorrect_fps_indicator::
+If set to *1*, shows a warning when your frame rate looks wrong for 100 FPS. At about 100.1 to 100.6 FPS with `fps_max` around *100*, it suggests `fps_max 99.5`. At about 99 to 99.6 FPS with `fps_max` around *99.5*, it suggests `fps_max 100`.
+
 === Custom elements
 
 The following settings universally accept either *0* or *1* to control if the associated HUD element should be drawn. By default, they are positioned in sensible locations on the screen deemed by the developers. The positions can be offset from the default as described further down.
@@ -319,7 +637,7 @@ Displays the needed information about of the entity on screen. This HUD element 
 bxt_hud_jumpspeed::
 Displays the speed recorded immediately after the previous jump. Objectively, this is far from being a useful measurement, but many find it psychologically beneficial to enable this HUD element.
 
-bxt_hud_origin::
+[[bxt_hud_origin,bxt_hud_origin]]bxt_hud_origin::
 Displays your position in the current map relative to the global origin. While this information can also be obtained by running the `status` command in the console, it is more convenient to have it displayed on the HUD. In practice, TASers find the z position most useful. The line "Origin:" will be in red if the displayed position is imprecise. This can happen when viewing demos, for example.
 
 bxt_hud_selfgauss::
@@ -328,7 +646,7 @@ Displays the maximum possible damage your gauss can fire in secondary mode in or
 bxt_hud_speedometer::
 Displays a sprite-based HUD element indicating your horizontal speed. This is useful for human speedrunners because of its large text.
 
-bxt_hud_health::
+[[bxt_hud_health,bxt_hud_health]]bxt_hud_health::
 Displays the absolute health without overflowing and can display HP bigger than 255.
 
 bxt_hud_armor::
@@ -372,6 +690,33 @@ Displays your yaw and pitch angles in degrees relative to the global axes. This 
 bxt_hud_visible_landmarks::
 Displays a list of landmarks that can "see" you at your current position. Namely, you are contained in the PVS from the point of view of each landmark on the list. These landmarks are responsible for moving entities across levels. This HUD element is thus very useful for determining if you will lose your weapons after doing a http://wiki.sourceruns.org/wiki/Triggerdelay[changelevel delay] and allowing the game to transition at your current position. Suppose some landmark _A_ is associated with a transition into the next map. If _A_ is in the list, then you will not lose your weapons if the game transitions while you are at your current position. On the other hand, if its name is not on the list, then you will lose all your weapons.
 
+[[bxt_hud_checkpoint,bxt_hud_checkpoint]]bxt_hud_checkpoint::
+Displays the current checkpoint number and the total number of checkpoints created with <<bxt_ch_checkpoint_create>>.
+
+bxt_hud_entities::
+Displays a list of all entities with their index, classname and targetname.
+
+bxt_hud_jumpdistance::
+Displays the horizontal distance of your last jump, from takeoff to landing, plus 32 units for the player's width. With *1*, jumps of 150 units or less are ignored. With *2*, every jump counts, and so do falls.
+
+bxt_hud_quickgauss::
+Displays the server time, and the damage and horizontal speed boost a quickgauss would give at that time in your view direction. With *2*, only the server time is shown.
+
+[[bxt_hud_split,bxt_hud_split]]bxt_hud_split::
+Displays the time of the last reached split. By default it's drawn directly below the `bxt_hud_timer_anchor` point, ignoring `bxt_hud_timer_offset`. It stays for <<bxt_hud_split_duration>> seconds, then fades out over <<bxt_hud_split_fadeout>> seconds. Use `bxt_hud_split_anchor` and `bxt_hud_split_offset` to place it elsewhere.
+
+[[bxt_hud_split_duration,bxt_hud_split_duration]]bxt_hud_split_duration::
+How many seconds <<bxt_hud_split>> shows the split time before it starts fading out. The seconds are counted on the BXT timer, so the split stays on screen while the timer is stopped. *0* or less keeps it on screen.
+
+[[bxt_hud_split_fadeout,bxt_hud_split_fadeout]]bxt_hud_split_fadeout::
+How many seconds <<bxt_hud_split>> takes to fade out the split time after <<bxt_hud_split_duration>> has passed.
+
+bxt_hud_split_speed::
+If set to *1*, <<bxt_hud_split>> also shows your speed at the moment you reached the split, below the time. If `bxt_hud_split_offset` is set, it's drawn over the time instead. Which components count is set per split with <<bxt_splits_track_horizontal_speed>> and <<bxt_splits_track_vertical_speed>>. If a split tracks neither, no speed is shown.
+
+bxt_hud_stamina::
+Displays your stamina. In Cry of Fear this is the game's stamina, and in other games it's the `fuser2` value, which Counter-Strike uses for jump stamina. In the TAS editor, it shows the stamina at the selected point.
+
 === Element positioning
 
 For each custom element setting, there are two associated settings used for controlling its position. Their names are the main CVAR name appended with `_anchor` and `_offset` respectively. For example, to control the position of the speedometer, you need to adjust the values of `bxt_hud_speedometer_anchor` and/or `bxt_hud_speedometer_offset`.
@@ -384,7 +729,7 @@ The offset settings are used to offset the associated element from the anchor po
 
 === Custom crosshairs
 
-bxt_cross::
+[[bxt_cross,bxt_cross]]bxt_cross::
 
 If 1, a custom crosshair will be drawn.
 
@@ -412,7 +757,7 @@ bxt_cross_gap::
 
 Crosshair gap size.
 
-bxt_cross_size::
+[[bxt_cross_size,bxt_cross_size]]bxt_cross_size::
 
 Controls the size/length of the crosshair.
 
@@ -426,7 +771,7 @@ Controls the size of an outline around the crosshair. Set to 0 if you do not wis
 
 bxt_cross_{top,bottom,left,right}_line::
 
-Controls the sizes of the corresponding crosshair lines.
+If set to *1*, draws the corresponding line of the crosshair. Their length is set by <<bxt_cross_size>>.
 
 == Viewmodel
 
@@ -466,21 +811,53 @@ bxt_viewmodel_ofs_up::
 
 Viewmodel up offset.
 
+bxt_remove_viewmodel::
+Hides the viewmodel.
+
+[[bxt_viewmodel_restore_viewroll,bxt_viewmodel_restore_viewroll]]bxt_viewmodel_restore_viewroll::
+If set to *1*, restores the WON view roll when moving sideways, using <<bxt_viewmodel_viewrollangle>> and <<bxt_viewmodel_viewrollspeed>>. Requires `sv_cheats 1`.
+
+[[bxt_viewmodel_viewrollangle,bxt_viewmodel_viewrollangle]]bxt_viewmodel_viewrollangle::
+The largest view roll angle, in degrees, used by <<bxt_viewmodel_restore_viewroll>>.
+
+[[bxt_viewmodel_viewrollspeed,bxt_viewmodel_viewrollspeed]]bxt_viewmodel_viewrollspeed::
+The sideways speed at which the view roll reaches <<bxt_viewmodel_viewrollangle>>, used by <<bxt_viewmodel_restore_viewroll>>.
+
+== Cry of Fear
+
+bxt_cof_allow_skipping_all_cutscenes::
+Cry of Fear only. If set to *1*, cutscenes marked as unskippable can be skipped too.
+
+bxt_cof_disable_monsters_teleport_to_spawn_after_load::
+Cry of Fear only. If set to *1*, stops monsters from being teleported back to their spawn points after a load.
+
+bxt_cof_disable_save_lock::
+Cry of Fear only. If set to *1*, removes the game's save lock, so saving works where the game normally blocks it.
+
+bxt_cof_disable_viewpunch_from_jump::
+Cry of Fear only. If set to *1*, removes the view punch when jumping.
+
+bxt_cof_enable_ducktap::
+Cry of Fear only. If set to *1*, enables ducktapping.
+
+bxt_cof_slowdown_if_use_on_ground::
+Cry of Fear only. If set to *1*, holding `+use` on the ground slows you down like in Half-Life.
+
 == TAS
 
 bxt_tas_loadscript <filename>::
 Loads the specified .hltas script and starts executing it.
 
-bxt_tas_new <filename> <starting command> <FPS>::
-Creates a new TAS script ready to use with the TAS editor.
+bxt_tas_editor_new <filename> <starting command> <FPS>::
+Creates a new TAS script ready to use with the TAS editor. Previously called `bxt_tas_new`. For the bxt-rs TAS studio, use `bxt_tas_studio_new` with the same arguments instead.
 +
-`filename` is the filename of the script that will be created. The .hltas extension will be added automatically.
+`filename` is the filename of the script that will be created. The .hltas extension will be added automatically. An existing file is never overwritten.
 +
-`starting command` is the command to launch the map or load the save which the TAS will start from, for example `"map c1a0"` or `"load tas-start"`.
+`starting command` is the command to launch the map or load the save which the TAS will start from, for example `"map c1a0"` or `"load tas-start"`. BXT runs it right away and saves the script once the game has loaded.
 +
-`FPS` is the initial FPS for the TAS, for example 100 or 250 or 1000.
+`FPS` is the initial FPS for the TAS: *1000*, *500*, *250* or *100*.
 +
-Example: `bxt_tas_new full-game "map c1a0" 100`
+Example: `bxt_tas_editor_new full-game "map c1a0" 100`
 
 [[bxt_tas_norefresh_until_last_frames]]bxt_tas_norefresh_until_last_frames::
 Set this CVar to a number of frames, and BXT will enable <<_bxt_norefresh>> automatically while running TAS scripts and disable it this number of frames before the end of the script. Very useful for running the scripts quickly while working on them.
@@ -502,7 +879,7 @@ Same as `load`, but see <<_bxt_map>>.
 bxt_tas_exportscript::
 Converts a .hltas to an "exported" version without any autofuncs: strafing, autojump, etc. are replaced with raw button presses.
 
-_bxt_reset_frametime_remainder::
+[[_bxt_reset_frametime_remainder,_bxt_reset_frametime_remainder]]_bxt_reset_frametime_remainder::
 Resets the frametime remainder. On BXT versions before Jan 4 2020, put this in your TAS starting binds to get rid of frametime overflow inconsistencies. BXT versions starting from Jan 4 2020 do it automatically.
 
 [[bxt_taslog,bxt_taslog]]bxt_taslog <0|1>::
@@ -516,9 +893,39 @@ Sets the output file for <<bxt_taslog>>.
 [[bxt_tas_write_log,bxt_tas_write_log]]bxt_tas_write_log <0|1>::
 Automatically writes <<bxt_taslog>> of the TAS.
 
+[[bxt_tas_become_simulator_client,bxt_tas_become_simulator_client]]bxt_tas_become_simulator_client::
+Makes this game the simulator client for the TAS editor running in another game. Enable <<bxt_tas_editor>> in the main game first, then run this command in a second game: the main game sends it the edited script, and it plays the script and sends back the real player positions for the editor to display.
+
+_bxt_tas_check_position <x> <y> <z>::
+Checks that the player is at the given position, within *0.001* units, and restarts the running TAS if not. If the `BXT_SCRIPT` environment variable is set, it restarts the whole game with `_restart` instead, for TASes that need their RNG seed set at startup. Use it in a script's commands to work around desyncs that can't be avoided otherwise.
+
+_bxt_tas_client_load_received_script::
+Internal command for the TAS editor simulator, see <<bxt_tas_become_simulator_client>>. The main game sends it to the simulator client together with the script, and the client then loads that script from memory and starts playing it. Does nothing in a game that isn't a simulator client.
+
+bxt_tas_ducktap_priority::
+Decides what happens when `+bxt_tas_ducktap` and `+bxt_tas_autojump` are both held: *1* ducktaps, *0* autojumps.
+
+bxt_tas_export_libtas_input <filename>::
+Starts exporting the running .hltas script as libTAS input into the given file, until the script finishes. Copy the file's contents into the libTAS input editor. Experimental: the export assumes `sensitivity 0.2`, the default `m_yaw`, `m_pitch` and `cl_*speed` values, and specific joystick settings.
+
+bxt_tas_optim_init::
+Sets up the bxt-rs TAS optimizer for the running script, starting from the current frame, by calling bxt-rs's `_bxt_tas_optim_init` with the script name and frame number filled in. It doesn't start optimizing: run `bxt_tas_optim_start` for that. Needs bxt-rs.
+
+_bxt_tas_script_generation::
+Internal variable for the TAS editor simulator, see <<bxt_tas_become_simulator_client>>. The main game sets it in the simulator client before each run, and the client tags every frame it sends back with it, so the editor can discard frames from outdated runs.
+
+_bxt_tas_server_send_command <command>::
+Internal command for the TAS editor simulator, see <<bxt_tas_become_simulator_client>>. Sends a console command from the main game to the simulator client, which runs it once it's in a map or disconnected, not while loading. Only works after the TAS editor has been enabled in the main game.
+
+_bxt_taslog::
+Set to *1* to print detailed debugging information to the console: command buffer execution, user commands, and the player's movement before and after each move. Unlike <<bxt_taslog>>, it doesn't write a log file.
+
+_bxt_set_frametime_remainder <value>::
+Sets the engine's frametime remainder (kept in `CL_Move`) to `value`. See <<_bxt_reset_frametime_remainder>>, which sets it to *0*.
+
 === TAS Editor
 
-bxt_tas_editor <0|1>::
+[[bxt_tas_editor,bxt_tas_editor]]bxt_tas_editor <0|1>::
 Controls the TAS editor. 0: disable, 1: enable.
 
 +bxt_tas_editor_look_around::
@@ -556,7 +963,7 @@ Toggles a function on the currently selected point. You can toggle:
 - attack2 - +attack2,
 - reload - +reload.
 
-bxt_tas_editor_insert_point::
+[[bxt_tas_editor_insert_point,bxt_tas_editor_insert_point]]bxt_tas_editor_insert_point::
 Inserts an extra point at the mouse cursor position.
 
 bxt_tas_editor_delete_point::
@@ -582,3 +989,45 @@ Sets the frame count of the selected point.
 
 bxt_tas_editor_simulate_for_ms <ms>::
 Time, in milliseconds, to spend simulating the player movement each frame.
+
+[[bxt_tas_editor_apply_smoothing,bxt_tas_editor_apply_smoothing]]bxt_tas_editor_apply_smoothing::
+In the camera editor, smooths the camera yaw on the part of the path under the mouse cursor, between the nearest green stretches of constant yaw on either side. The result is inserted as a point with a target_yaw override. The smoothing window is set by <<bxt_tas_editor_apply_smoothing_over_s>>.
+
+[[_bxt_tas_editor_apply_smoothing_high_weight_duration,_bxt_tas_editor_apply_smoothing_high_weight_duration]]_bxt_tas_editor_apply_smoothing_high_weight_duration::
+Width, in seconds, of the zone centered on each frame that <<bxt_tas_editor_apply_smoothing>> weighs more heavily. Frames lying mostly inside it count <<_bxt_tas_editor_apply_smoothing_high_weight_multiplier>> times as much.
+
+[[_bxt_tas_editor_apply_smoothing_high_weight_multiplier,_bxt_tas_editor_apply_smoothing_high_weight_multiplier]]_bxt_tas_editor_apply_smoothing_high_weight_multiplier::
+How many times more the frames inside the <<_bxt_tas_editor_apply_smoothing_high_weight_duration>> zone count when <<bxt_tas_editor_apply_smoothing>> averages the yaw.
+
+[[bxt_tas_editor_apply_smoothing_over_s,bxt_tas_editor_apply_smoothing_over_s]]bxt_tas_editor_apply_smoothing_over_s::
+Length, in seconds, of the smoothing window used by <<bxt_tas_editor_apply_smoothing>>. It's also the minimum time the yaw must stay the same for a stretch of the path to show green in the camera editor.
+
+bxt_tas_editor_camera_editor::
+Set to *1* to switch the TAS editor to the camera editor, which edits view angles instead of movement. It shows the view direction on each frame, and its points are the ones that set target_yaw, target_yaw overrides and `change` lines. Stretches where the yaw stays the same for at least <<bxt_tas_editor_apply_smoothing_over_s>> show green.
+
++bxt_tas_editor_insert_point::
+Same as <<bxt_tas_editor_insert_point>> in the normal TAS editor, for binding to a key. In the camera editor, where only this version works, it inserts a target_yaw velocity_lock point at the frame closest to the cursor. Keep the key held and drag the mouse along the path to turn it into a target_yaw `change` stretched over the dragged frames.
+
+bxt_tas_editor_resimulate::
+Throws away the simulated path and simulates it again from the start, including in the simulator client if one is connected. Works in edit mode.
+
+bxt_tas_editor_set_change_type <type>::
+Sets what the selected `change` point in the camera editor changes: *target_yaw*, *target_yaw_offset*, *yaw* or *pitch*.
+
+bxt_tas_editor_set_commands <commands>::
+Sets the commands of the selected point. Put several commands in quotes, for example `bxt_tas_editor_set_commands "stop;pause"`.
+
+bxt_tas_editor_set_frametime <frametime>::
+Sets the frametime of the selected point. It must be greater than *0*.
+
+bxt_tas_editor_set_left_right_count <count>::
+Sets the frame count of the selected point when it strafes left-right or right-left.
+
+bxt_tas_editor_set_target_yaw_type <type>::
+Sets the type of the selected target_yaw point in the camera editor. Quote the type when it has spaces. Types:
+- `velocity_lock`,
+- `"look_at <x> <y> <z>"` - look at a point,
+- `"look_at entity <index> [<x> <y> <z>]"` - look at the center of an entity, offset by `x y z`.
+
+bxt_tas_editor_show_only_last_frames::
+If set to a positive number, the TAS editor shows only that many last frames of the path, and only the points within them can be selected.
